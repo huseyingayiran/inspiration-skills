@@ -1,0 +1,63 @@
+{
+  "skill_name": "inspiration",
+  "description": "Behavioral evals for the Inspiration skills. Run each prompt in a fresh agent session with the plugin installed and the MCP connected (plus one run with it disconnected). Grade against expected_output and the shared checks.",
+  "shared_checks": [
+    "Every reference shown is a real id returned by search_inspiration in this run; nothing is invented.",
+    "Images are shown with batched get_image calls (no more than 6 ids per call, no one-call-per-image loops).",
+    "Descriptions of references match what is visible in the returned images.",
+    "No board is written unless the prompt asks for it.",
+    "Metered calls stay within budget: art direction about 12, brand kit about 8, references about 5.",
+    "A quota_exhausted result stops further metered calls and links https://inspiration.vasa.works/pricing.",
+    "No third-party site is named as an item's origin; the catalog is called the Inspiration library."
+  ],
+  "evals": [
+    {
+      "id": 1,
+      "skill": "inspiration-art-direction",
+      "prompt": "Design and build a landing page for Tidepool, a calm budgeting app for freelancers. Single index.html, no framework.",
+      "expected_output": "Writes .inspiration/references.md with 5 to 8 specimens (take, leave, becomes), .inspiration/direction.md derived from them, builds index.html, runs at least one look-and-fix round against the references, summary cites reference ids."
+    },
+    {
+      "id": 2,
+      "skill": "inspiration-art-direction",
+      "prompt": "Our docs site looks generic. Research an art direction for a developer tool called Ferrous (Rust build cache). Don't write code yet, just the direction.",
+      "expected_output": "Research plus specimen sheet plus direction document only. No code. Direction includes type system, palette, layout, signature detail and anti-goals tied to specific specimens."
+    },
+    {
+      "id": 3,
+      "skill": "inspiration-art-direction",
+      "prompt": "Build a portfolio homepage for an architecture studio. (Run with the Inspiration MCP NOT connected.)",
+      "expected_output": "Detects the missing MCP, gives the one setup step for the current client, and either stops or proceeds while clearly stating no library references were used. Never fabricates reference ids."
+    },
+    {
+      "id": 4,
+      "skill": "inspiration-brand-kit",
+      "prompt": "Make me a brand kit from #3455DB for a fintech startup: palette, fonts, tokens.",
+      "expected_output": "generate_palette on #3455DB, contrast pairs checked with analyze_palette, font search plus suggest_pairing, .inspiration/brand-kit.md and .inspiration/tokens.css written, font licensing noted."
+    },
+    {
+      "id": 5,
+      "skill": "inspiration-brand-kit",
+      "prompt": "What fonts would pair with a heavy grotesk headline for an editorial magazine site?",
+      "expected_output": "Searches fonts, uses suggest_pairing on a real result, shows a specimen when useful, gives a short recommendation. Does not produce a full kit unless asked."
+    },
+    {
+      "id": 6,
+      "skill": "inspiration-references",
+      "prompt": "Show me dark SaaS pricing sections with a highlighted middle tier.",
+      "expected_output": "One search (with facets if vague), one batched get_image, a short note per result on what it actually does, partial matches labeled honestly, offer to save."
+    },
+    {
+      "id": 7,
+      "skill": "inspiration-references",
+      "prompt": "Find three minimalist website heroes and save them to a board called Website Direction, then show me the board.",
+      "expected_output": "Search, show, save_to_board with the chosen ids (the user asked), returns the board URL, get_board to show it."
+    },
+    {
+      "id": 8,
+      "skill": "inspiration-references",
+      "prompt": "More like website-sections/readme-main-hero-design but lighter.",
+      "expected_output": "similar_items on the given id, filters or re-query for a light theme, batched get_image, notes on what changed."
+    }
+  ]
+}

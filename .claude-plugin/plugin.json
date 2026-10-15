@@ -1,0 +1,27 @@
+{
+  "name": "inspiration",
+  "displayName": "Inspiration",
+  "version": "1.0.0",
+  "description": "Design skills backed by the Inspiration library by VASA.Works: art direction from real references, on-brand palette and type kits, and reference search, compare and boards. Connects the Inspiration MCP server automatically.",
+  "author": {
+    "name": "VASA Works ltd.",
+    "url": "https://inspiration.vasa.works"
+  },
+  "homepage": "https://inspiration.vasa.works",
+  "repository": "https://github.com/huseyingayiran/inspiration-skills",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "inspiration",
+    "art-direction",
+    "moodboard",
+    "references",
+    "web-design",
+    "landing-page",
+    "branding",
+    "typography",
+    "color-palette",
+    "fonts",
+    "mcp"
+  ]
+}
