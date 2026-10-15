@@ -1,11 +1,19 @@
 ---
 name: inspiration-brand-kit
-description: Builds a starter brand kit (color ramps, semantic color roles with checked WCAG contrast, a font pairing with rendered specimens, on-brand layout references, and ready-to-use design tokens as CSS custom properties, Tailwind theme and JSON) from a hex color, a brand name, a few adjectives, or an existing site's colors, using the Inspiration library by VASA.Works. Use this skill whenever the user asks for a brand kit, a color palette for their brand, design tokens from a color, a type system, a font pairing, what fonts go with a typeface, a style guide starter, brand colors that pass contrast, or wants a palette or tokens that feel like a named brand, even if they only ask for one piece (just a palette, just fonts) or never say "brand kit".
+description: Builds a starter brand kit from a hex color, brand name, adjectives or an existing site, using the Inspiration library by VASA.Works (via its MCP server). Color ramps, semantic roles with checked WCAG contrast, a font pairing with rendered specimens, on-brand references, and design tokens (CSS, Tailwind, JSON). Use for a brand kit, palette, tokens, type system or font pairing, even if only one piece is asked for.
+metadata:
+  version: "1.1.0"
 ---
 
 # Inspiration Brand Kit
 
 Turn a seed (hex, brand name, adjectives, or an existing site) into a small, usable brand system: palette, type, references, and tokens a codebase can import. Every value in the kit comes from a tool result or from your own reasoning that you state as such. Nothing is invented and attributed to the library.
+
+## When to use
+
+- Requests like "make a brand kit", "a color palette for my brand", "design tokens from #1a73e8", "a type system", "what fonts go with Inter", "a style guide starter", "brand colors that pass contrast", "a palette that feels like Linear".
+- Also when the user asks for only one piece (just a palette, just fonts) or never says "brand kit".
+- Not for designing and building a whole page (use inspiration-art-direction) or browsing references alone (use inspiration-references).
 
 Tools are named here by bare name (`generate_palette`). In your client they carry a server prefix such as `mcp__plugin_inspiration_inspiration__` (Claude Code plugin install), `mcp__inspiration__`, or a connector name.
 
@@ -41,7 +49,7 @@ Drop malformed hexes before any palette call (library palettes occasionally cont
 
 Seed hex in hand: `generate_palette(color="<hex>", mode="clone", find_similar=3)`.
 
-- `mode="perceptual"` (OKLab) gives evener lightness steps; prefer it when the seed is very light, very dark, or highly saturated.
+- Keep `mode="clone"` by default: it holds the seed's hue across the ramp. Try `mode="perceptual"` (OKLab) only for a dark seed (navy, forest, maroon), where its lightness steps come out evener. On light and mid seeds it is no evener, and it drifts hue and can crush the darkest steps to near black, so check the ramp before keeping it.
 - `neutral_tint_strength` 0.05 to 0.15 warms or cools the grays toward the brand; 0 gives pure gray. Use a tint when the mood is warm, organic, or premium.
 - If the call errors and `find_similar` was above 0, retry once with `find_similar=0`. The ramp does not depend on the catalog.
 
@@ -90,7 +98,7 @@ get_image([up to 6 ids])
 
 If the search errors with `brand` set, retry once without it: put color names (not hexes, e.g. "royal blue, navy, white") and mood words into `query`, and keep `industry` as a filter.
 
-**If `get_image` fails,** view each result's `image_url` instead (public, no metered call). Download each with curl into `.inspiration-out/refs/` (`mkdir -p .inspiration-out/refs`, then `curl -sL -o .inspiration-out/refs/<n>.webp <image_url>`; add `.inspiration-out/` to the project's `.gitignore` if one exists). If the viewer cannot read webp, convert to PNG or JPEG. Downscale to about 1400px wide and crop very tall captures (some are 10000+ px) to the top portion, for example `magick <n>.webp -resize 1400x -crop 1400x2400+0+0 +repage <n>.png` (`convert` on ImageMagick 6). Then open the file with the host's image-capable file reader. A web fetch tool that returns a text summary does not count as viewing. If nothing can display an image, do not describe it.
+**If `get_image` fails,** view the results through the image fallback in `references/library-rules.md` (public `image_url`, no metered call).
 
 `brand` can also be a website-styles slug (`brand="elevenlabs"`) when the direction is a named brand. Use `ui-product` for app work and `branding` for identity work. For each reference, write one line on what it visibly does that the kit should learn from (type scale, color proportion, density). If a result only partly fits, say which part. Never describe an image you did not fetch.
 
@@ -123,13 +131,9 @@ Free accounts have 50 metered calls per UTC month. A full kit should take about 
 
 A named brand adds about 2 (search plus get_inspiration). `list_facets` and `kit_target_for` are unmetered. Batch: `get_inspiration` takes a list, `get_image` takes up to 6 ids.
 
-If any result contains `"status": "quota_exhausted"`, stop metered calls, tell the user (include the `resets` date), link https://inspiration.vasa.works/pricing, and finish the kit from what you already have, marking unchecked parts as unchecked.
+## Quota and errors
 
-## Errors
-
-Errors look like `{"error": "<code>", "message": "..."}`; branch on the code. Palette tools return `{"error": "<prose>"}` on bad input: fix the input once, then move on. `not_found` means a wrong id: re-search, never guess an id. `subscription_required` or `invalid_api_key`: point to `references/setup.md`. If `list_facets` errors, keep using the filter values given in this skill (font `subtype` above, moods in `references/type-and-licensing.md`); drop a filter only if a search returns zero results. More in `references/tool-shapes.md`.
-
-Server errors may arrive as plain tool errors (for example "no such table") rather than `{"error": code}`. Retry a failed call once with lighter arguments first (drop `verbose`, `brand`, and extra filters). If the same server error hits two different tools, treat the server as degraded: skip the remaining optional database-backed calls (`get_inspiration`, `similar_items`, `list_facets`, `suggest_pairing`, `render_specimen`, `brand` searches), keep plain `search_inspiration` and the palette tools, view images through the `image_url` fallback (step 7), and say so in your reply and in the kit. Errored calls still count toward the budget.
+Read `references/library-rules.md` the first time a tool returns an error, `quota_exhausted` or `capped`. The short version: `quota_exhausted` stops all metered calls (link https://inspiration.vasa.works/pricing, finish the kit from what you have and mark unchecked parts), a palette tool's prose error means fix the input once, `not_found` means re-search (never guess an id), `subscription_required` means sign in, and the same server error on two different tools means degraded mode. Errored calls count toward the budget. If `list_facets` errors, keep using the font `subtype` values above and the moods in `references/type-and-licensing.md`. Tool result shapes are in `references/tool-shapes.md`.
 
 ## Rules
 

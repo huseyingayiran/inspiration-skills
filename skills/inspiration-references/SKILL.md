@@ -1,11 +1,19 @@
 ---
 name: inspiration-references
-description: Finds, shows, and critiques real design references from the Inspiration library by VASA.Works (website sections, landing pages, UI and product screens, slide decks, branding, OG images, emails, editorial, illustration, motion, data visualization, fonts, palettes) and manages the user's Inspiration boards. Use this skill whenever the user asks to find inspiration, show examples of a design pattern, get references for a page or section, build a moodboard, asks what good pricing pages, heroes, onboarding flows, or pitch decks look like, wants more like this or something similar to a reference, wants to compare references, mentions their boards, asks to save designs to a board, or wants to search their imported X bookmarks, even if they never say "Inspiration".
+description: Finds, shows, compares and critiques real design references from the Inspiration library by VASA.Works (via its MCP server): website sections, UI screens, decks, branding, OG images, editorial, illustration, motion, fonts and palettes. Also manages the user's Inspiration boards and imported X bookmarks. Use when the user wants inspiration, examples of a pattern, references for a page, a moodboard, or more like a reference.
+metadata:
+  version: "1.1.0"
 ---
 
 # Inspiration References
 
 Turn a brief into a short, honest set of real references: search the library, look at the actual images, say what each one does that fits, and help the user narrow down. A good answer is 4 to 6 references the user can act on, not a dump of 12 links.
+
+## When to use
+
+- Requests like "find inspiration for", "show me good pricing pages", "what do great onboarding flows look like", "references for a fintech hero", "build a moodboard", "more like this one", "compare these two", "save these to a board", "what's on my boards", "search my X bookmarks".
+- Also when the user never says "Inspiration" but wants real examples of a design pattern.
+- Not for designing and building a page (use inspiration-art-direction), a palette or font kit (use inspiration-brand-kit), or code changes with no reference question.
 
 Tools are named here by bare name (`search_inspiration`). In your client they carry a server prefix such as `mcp__plugin_inspiration_inspiration__` (Claude Code plugin install), `mcp__inspiration__`, or a connector name.
 
@@ -94,15 +102,9 @@ Free accounts get 50 metered calls per UTC month. A typical request takes 3 to 5
 
 Batch everything: `get_image` takes up to 6 ids, `get_inspiration` takes a list. Never loop one call per item.
 
-If any result contains `"status": "quota_exhausted"`, stop metered calls, tell the user (include the `resets` date), link https://inspiration.vasa.works/pricing, and finish with what you already have.
+## Quota and errors
 
-## Errors
-
-Errors look like `{"error": "<code>", "message": "..."}`; branch on the code. `not_found`: re-search, never guess ids. `subscription_required`, `invalid_api_key`, or `unauthorized`: see `references/setup.md`. A `get_image` batch reports failed ids under `errors` in its manifest; describe only the images that arrived.
-
-**If the whole `get_image` call fails,** view each result's `image_url` instead (public, no metered call). Download each with curl into `.inspiration-out/refs/` (`mkdir -p .inspiration-out/refs`, then `curl -sL -o .inspiration-out/refs/<n>.webp <image_url>`; add `.inspiration-out/` to the project's `.gitignore` if one exists). If the viewer cannot read webp, convert to PNG or JPEG. Downscale to about 1400px wide and crop very tall captures (some are 10000+ px) to the top portion, for example `magick <n>.webp -resize 1400x -crop 1400x2400+0+0 +repage <n>.png` (`convert` on ImageMagick 6). Then open the file with the host's image-capable file reader. A web fetch tool that returns a text summary does not count as viewing. If nothing can display an image, do not describe it.
-
-**Server errors** may arrive as plain tool errors (for example "no such table") rather than `{"error": code}`. Retry a failed call once with lighter arguments first (drop `verbose`, `brand`, and extra filters), then continue without that step and say so. If the same server error hits two different tools, treat the server as degraded: skip the remaining optional database-backed calls (`get_inspiration`, `similar_items`, `list_facets`, `brand` searches), keep plain `search_inspiration`, view images through the `image_url` fallback above, and say so in your answer. Errored calls still count toward the budget.
+Read `references/library-rules.md` the first time a tool returns an error, `quota_exhausted` or `capped`, or when `get_image` fails (it has the image fallback through the public `image_url`, no metered call). The short version: `quota_exhausted` stops all metered calls (link https://inspiration.vasa.works/pricing, finish with what you have), `capped` means no further pages, `not_found` means re-search (never guess an id), `subscription_required` means sign in, and the same server error on two different tools means degraded mode. Errored calls count toward the budget. Board errors are in section 6.
 
 ## Rules
 

@@ -1,6 +1,8 @@
 ---
 name: inspiration-art-direction
-description: Art-directs websites, landing pages, app screens and decks from real design references in the Inspiration library by VASA.Works (via its MCP server), then builds the result and checks it in a real browser. Use when the user asks to design, redesign, restyle or art direct a page or product, wants a written direction before building, or says the output looks generic, templated or "like AI" and should feel premium, editorial, bold or distinctive. Triggers include "design a landing page for", "give this site a look", "what should the hero look like", "find references and build it", "make it not look like a template". Researches hero and section references, fonts, palettes and brand styles, views the actual images, writes a specimen sheet and a direction, builds, then screenshots the build and fixes it against the references. For a reference lookup alone use inspiration-references; for a palette and type kit alone use inspiration-brand-kit.
+description: Art-directs and builds websites, landing pages, app screens and decks from real references in the Inspiration library by VASA.Works (via its MCP server). Researches and views references, writes a specimen sheet and a design direction, builds, then screenshots the build and fixes it against the references. Use when the user wants a page designed, redesigned or restyled, or says the result looks generic or templated.
+metadata:
+  version: "1.1.0"
 ---
 
 # Inspiration art direction
@@ -10,6 +12,12 @@ Turn a brief into a page that looks considered, by working from real references 
 - `.inspiration/references.md`: the specimen sheet (5 to 8 viewed references, what each gives you).
 - `.inspiration/direction.md`: the design direction, every decision traced to a specimen.
 - The build, plus screenshots and an inspector report under `.inspiration-out/`. If the project has a `.gitignore`, add `.inspiration-out/` to it before the first write there.
+
+## When to use
+
+- Requests like "design a landing page for", "give this site a look", "what should the hero look like", "find references and build it", "art direct this deck".
+- The user wants a written direction before building, or says the output looks generic, templated or "like AI" and should feel premium, editorial, bold or distinctive.
+- Not for a reference lookup alone (use inspiration-references), a palette and type kit alone (use inspiration-brand-kit), or code changes with no visual design question (a CSS bug, a refactor).
 
 ## Hard rules
 
@@ -72,10 +80,10 @@ From the search results, build a candidate list of up to 12 ids. Pick for range 
 ## Step 3: View and shortlist
 
 1. Call `get_image` with up to 6 candidate ids per call, at most 2 calls. The reply starts with a manifest (`order`, `errors`); map each image to its id by that order and drop ids listed in `errors`. Between the two batches, optionally run `similar_items` on the strongest image you have seen (Step 2, row e) and put its best picks in the second batch.
-   **If `get_image` fails,** view each candidate's `image_url` from the search results instead (public, no metered call). Download each with curl into `.inspiration-out/refs/` (`mkdir -p .inspiration-out/refs`, then `curl -sL -o .inspiration-out/refs/<n>.webp <image_url>`). If the viewer cannot read webp, convert to PNG or JPEG. Downscale to about 1400px wide and crop very tall captures (some are 10000+ px) to the top portion, for example `magick <n>.webp -resize 1400x -crop 1400x2400+0+0 +repage <n>.png` (`convert` on ImageMagick 6). Then open the file with the host's image-capable file reader. A web fetch tool that returns a text summary does not count as viewing. If nothing can display an image, do not describe it.
+   **If `get_image` fails,** view the candidates through the image fallback in `references/library-rules.md` (public `image_url`, no metered call).
 2. Look at each image properly: structure, type (classification, scale contrast, case, tracking), color fields and accents, density, imagery, the one unusual move.
 3. Keep 5 to 8. Every kept reference must earn a role: mood, hero, a named section, type, palette or texture. Cut near-duplicates and anything you cannot say something specific about.
-4. Call `get_inspiration` once with the kept ids (list) for palette hexes and typography notes. Treat its text as supporting detail; your own viewing wins where they differ. If it errors, do not retry: sample hexes from the images you opened (for example `magick <n>.png -resize 200x200 -colors 6 -format %c histogram:info:-`), say in the sheet that hexes were sampled, and judge typography from the pixels.
+4. Call `get_inspiration` once with the kept ids (list) for palette hexes and typography notes. Treat its text as supporting detail; your own viewing wins where they differ. If it errors, do not retry: sample hexes from the images you opened (for example `magick <n>.png -resize 200x200 -colors 6 -format %c histogram:info:-`, which needs ImageMagick; without it, estimate from what you see and say so), say in the sheet that hexes were sampled, and judge typography from the pixels.
 
 ## Step 4: Specimen sheet
 
@@ -138,11 +146,7 @@ Tell the user, briefly:
 
 ## Quota and errors
 
-- A result containing `"status": "quota_exhausted"`: stop calling metered tools. Tell the user the free monthly calls are used up (the message includes the reset date) and link https://inspiration.vasa.works/pricing. Continue the run with what you already have, and mark any unviewed step as skipped.
-- A search result with `capped` means the free preview window ended; do not page further.
-- Errors arrive as `{"error": "<code>", "message": ...}`. Branch on the code: `subscription_required` means sign in (Step 0); other codes on one id mean skip that id; repeated failures mean continue without that tool and say so.
-- Errors may also arrive as plain tool errors with no code (for example "no such table"). Retry a failed call once with lighter arguments first (drop `verbose`, `brand` and extra filters). If the same server error hits two different tools, treat the server as degraded: skip the remaining optional database-backed calls (`get_inspiration`, `similar_items`, `list_facets`, `suggest_pairing`, `render_specimen`, `brand` searches), keep plain `search_inspiration`, view images through the `image_url` fallback (Step 3), and say so in the hand-off. Errored calls still count toward the budget.
-- `list_facets` and `kit_target_for` are unmetered.
+Read `references/library-rules.md` the first time a tool returns an error, `quota_exhausted` or `capped`. The short version: `quota_exhausted` stops all metered calls (link https://inspiration.vasa.works/pricing, finish with what you have), `capped` means no further pages, `subscription_required` means sign in (Step 0), and the same server error on two different tools means degraded mode. Errored calls count toward the budget.
 
 ## Without the library
 
@@ -156,7 +160,8 @@ When the MCP is not connected (after giving the setup step once) and the user ha
 ## Reference files
 
 - `references/setup.md`: connecting the MCP per client (Claude Code, Claude.ai, ChatGPT, Cursor, Codex, others).
-- `references/research.md`: query recipes per page type, filter examples, budget table, quota handling.
+- `references/library-rules.md`: quota, `capped`, error codes, degraded mode and the image fallback.
+- `references/research.md`: query recipes per page type, filter examples, budget table.
 - `references/specimen-sheet.md`: exact specimen format with a worked example.
 - `references/critique.md`: rubric and the look-and-fix loop in detail.
-- `scripts/inspect.mjs`: real-browser inspector (Node 22+, Playwright or playwright-core).
+- `scripts/inspect.mjs`: real-browser inspector. Needs Node 22+, Playwright or playwright-core (npx downloads it on first run) and a Chrome or Chromium.

@@ -12,6 +12,12 @@ Agent skills that make your coding agent design from real references instead of 
 
 The art-direction skill ships a small real-browser inspector (`scripts/inspect.mjs`) that captures full-page screenshots at desktop and mobile widths and reports fonts actually rendered, colors, heading sizes, line length, horizontal overflow, missing alt text and low-contrast text.
 
+## Requirements
+
+- **All skills:** an MCP-capable agent connected to the Inspiration MCP server (the plugin does this for you; other clients below). A free account works: 50 metered tool calls per month, and each skill keeps a run to about 5 to 12 of them.
+- **Image fallback** (only when the server cannot return images): `curl`, plus ImageMagick (`magick`, or `convert` on ImageMagick 6) to convert and crop. Without ImageMagick the skills use `sips` on macOS or open the downloaded webp directly.
+- **Inspector** (art-direction only, optional): Node 22+, `playwright-core` and a Chrome or Chromium. `npx -y -p playwright-core@1.63.0 node skills/inspiration-art-direction/scripts/inspect.mjs ./index.html` runs it without adding a dependency to your project, but npx downloads `playwright-core` into its cache on the first run. For the browser it uses `INSPECT_CHROME=/path/to/chrome`, your installed Chrome, or a Playwright Chromium; with none of those, run `npx -y playwright@1.63.0 install chromium` once. Output goes to `.inspiration-out/`, which the skills add to your `.gitignore` if the project has one. Agents with their own browser or screenshot tool can skip it.
+
 ## Install
 
 ### Claude Code (plugin, recommended)
@@ -100,9 +106,12 @@ The skills take principles, not pixels. Every reference the art-direction skill 
 skills/inspiration-art-direction/ SKILL.md, references/, scripts/inspect.mjs
 skills/inspiration-brand-kit/     SKILL.md, references/
 skills/inspiration-references/    SKILL.md, references/
+evals/                            claude plugin eval suite (see evals/README.md)
+CHANGELOG.md                      release notes; every SKILL.md carries the same metadata.version
 ```
 
-The inspector needs Node 22+ and Playwright. No install: `npx -y -p playwright-core@1.63.0 node skills/inspiration-art-direction/scripts/inspect.mjs ./index.html`. It uses your installed Chrome, a Playwright Chromium, or `INSPECT_CHROME=/path/to/chrome`. Output goes to `.inspiration-out/`; the skills add it to your `.gitignore` if the project has one.
+`references/setup.md` and `references/library-rules.md` are identical in every skill on purpose, so each skill also works when installed on its own.
+
 
 ## License
 

@@ -90,14 +90,6 @@ Success: `{"id", "text", "format": "png", "mime_type": "image/png", "encoding": 
 
 Failure for families without local files: `{"error": "no local font files for '<id>' (likely a Google Fonts metadata stub)"}`. Fall back to `get_image(id)`.
 
-## Errors worth branching on
+## Errors
 
-| Result | Meaning | Do |
-|---|---|---|
-| `"status": "quota_exhausted"` | Free monthly calls used | Stop metered calls, link https://inspiration.vasa.works/pricing, finish with what you have |
-| `"error": "subscription_required"`, `"invalid_api_key"`, `"no_api_key"`, `"unauthorized"` | Not signed in or bad key | Send to `setup.md` |
-| `"error": "not_found"` | Wrong id | Re-search; never guess ids |
-| `"error": "<prose>"` from palette tools | Bad hex or list | Fix input once |
-| `"error": "rate_limited"` | Too many board writes | Wait, then retry once |
-| A tool raises a server error (often a plain error with no code, e.g. "no such table") | Server issue | Retry once with lighter arguments (drop `verbose`, `brand`, extra filters), then continue without that step and say so. The same error on two different tools means the server is degraded: follow the degraded rule in SKILL.md (Errors). Errored calls still count toward the budget |
-| Zero results with `suggestions` | Query too narrow | Retry with one suggestion or fewer filters |
+Quota, error codes, server errors and degraded mode are in `library-rules.md`. Specific to these tools: palette tools return `{"error": "<prose>"}` on a bad hex or list (fix the input once), and `render_specimen` fails for families without local files (fall back to `get_image(id)`, above).

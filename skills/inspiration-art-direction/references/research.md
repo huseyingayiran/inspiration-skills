@@ -114,10 +114,4 @@ A free user can run this skill about four times a month. Tell the user roughly h
 
 ## Quota and errors
 
-- `"status": "quota_exhausted"` in any result: stop metered calls at once. Tell the user, link https://inspiration.vasa.works/pricing, and continue with what you already have. Do not retry.
-- `capped` in a search result: the free preview window is over for that query. Do not page further; refine the query instead.
-- Zero results: the reply carries `suggestions`. Retry once with the best suggestion, then drop that search.
-- `{"error": "<code>", "message": ...}`: branch on the code. `subscription_required` means not signed in (see `setup.md`). An error on a single id means skip that id.
-- Plain tool errors with no code (for example "no such table"): retry once with lighter arguments (drop `verbose`, `brand`, extra filters). The same server error on two different tools means the server is degraded: follow the degraded rule in SKILL.md (Quota and errors). Errored calls still count toward the budget.
-- `list_facets` error: keep using the common values above (especially `subtype`) in `filters`; drop a filter only if that search returns zero results.
-- `get_image` manifest `errors`: those ids returned no image. Drop them; never describe an image you did not receive.
+See `library-rules.md`: quota, `capped`, zero results, error codes, degraded mode and the image fallback. If `list_facets` errors, keep using the common values above (especially `subtype`) in `filters`.

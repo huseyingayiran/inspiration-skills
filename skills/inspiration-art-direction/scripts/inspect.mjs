@@ -7,7 +7,9 @@
 // Usage:
 //   node scripts/inspect.mjs <url-or-html-path> [--out dir] [--widths 1440,390] [--wait ms]
 //
-// Needs Node 22+ and Playwright (playwright or playwright-core). No install:
+// Needs Node 22+, Playwright (playwright or playwright-core) and a Chrome or
+// Chromium. Without adding a dependency (npx downloads playwright-core into its
+// cache on the first run):
 //   npx -y -p playwright-core@1.63.0 node scripts/inspect.mjs ./index.html
 // Browser: INSPECT_CHROME=/path/to/chrome, else installed Chrome, else
 // Playwright's own Chromium, else any cached Chromium or system Chrome/Edge.
@@ -37,8 +39,10 @@ Options:
 Widths under ${MOBILE_BELOW} are emulated as a phone (isMobile, hasTouch), so a
 missing <meta name="viewport"> shows up as a zoomed-out 980px layout.
 
-No install:
+Without adding a dependency (npx downloads playwright-core on the first run):
   npx -y -p playwright-core@${PW_VERSION} node scripts/inspect.mjs <target>
+Needs a Chrome or Chromium; with none installed, run once:
+  npx -y playwright@${PW_VERSION} install chromium
 
 Environment:
   INSPECT_CHROME   path to a Chrome or Chromium executable to use
@@ -46,7 +50,8 @@ Environment:
 Outputs page-<width>.png per width plus report.json, and prints their paths.`;
 
 const PLAYWRIGHT_HELP = `Playwright was not found. Pick one:
-  1. No install:   npx -y -p playwright-core@${PW_VERSION} node scripts/inspect.mjs <target>
+  1. Via npx:      npx -y -p playwright-core@${PW_VERSION} node scripts/inspect.mjs <target>
+                   (downloads playwright-core into the npx cache on the first run)
   2. In a project: npm i -D playwright-core@${PW_VERSION}   (or pnpm add -D playwright-core@${PW_VERSION})
 Playwright-core drives your installed Chrome. If you have no Chrome, run
   npx -y playwright@${PW_VERSION} install chromium
