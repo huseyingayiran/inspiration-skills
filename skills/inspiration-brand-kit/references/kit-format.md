@@ -52,7 +52,7 @@ Detect Tailwind before writing a snippet: `@import "tailwindcss"` in a CSS file 
 ```markdown
 # <Brand> brand kit
 
-Seed: <hex or source>. Built with the Inspiration library by VASA.Works on <date>.
+Seed: <hex or source>. Built with PANO by VASA Works on <date>.
 
 ## Personality
 Three to five adjectives and one sentence on how the kit expresses them.

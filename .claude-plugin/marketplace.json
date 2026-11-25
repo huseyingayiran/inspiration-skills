@@ -1,6 +1,6 @@
 {
   "name": "vasa-works",
-  "description": "Agent skills and the hosted MCP server for Inspiration by VASA.Works, a searchable library of real design references.",
+  "description": "Agent skills and the hosted PANO MCP (server named inspiration), a searchable library of real design references.",
   "owner": {
     "name": "VASA Works ltd.",
     "url": "https://inspiration.vasa.works"
@@ -9,7 +9,7 @@
     {
       "name": "inspiration",
       "source": "./",
-      "description": "Art direction from real references, on-brand palette and type kits, and reference search, compare and boards. Connects the Inspiration MCP server automatically.",
+      "description": "Art direction from real references, on-brand palette and type kits, and reference search, compare and boards. Connects the PANO MCP (server named inspiration) automatically.",
       "category": "design",
       "tags": ["design", "inspiration", "art-direction", "branding", "typography", "mcp"]
     }

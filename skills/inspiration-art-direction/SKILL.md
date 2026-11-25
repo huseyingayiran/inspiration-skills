@@ -1,13 +1,13 @@
 ---
 name: inspiration-art-direction
-description: Art-directs and builds websites, landing pages, app screens and decks from real references in the Inspiration library by VASA.Works (via its MCP server). Researches and views references, writes a specimen sheet and a design direction, builds, then screenshots the build and fixes it against the references. Use when the user wants a page designed, redesigned or restyled, or says the result looks generic or templated.
+description: Art-directs and builds websites, landing pages, app screens and decks from real references in PANO (via its MCP server). Researches and views references, writes a specimen sheet and a design direction, builds, then screenshots the build and fixes it against the references. Use when the user wants a page designed, redesigned or restyled, or says the result looks generic or templated.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
-# Inspiration art direction
+# PANO art direction
 
-Turn a brief into a page that looks considered, by working from real references in the Inspiration library instead of defaults. The run produces three things in the user's project:
+Turn a brief into a page that looks considered, by working from real references in PANO instead of defaults. The run produces three things in the user's project:
 
 - `.inspiration/references.md`: the specimen sheet (5 to 8 viewed references, what each gives you).
 - `.inspiration/direction.md`: the design direction, every decision traced to a specimen.
@@ -25,7 +25,7 @@ Turn a brief into a page that looks considered, by working from real references 
 2. **Never copy.** Take principles, not pixels. Do not lift a layout wholesale, and never reuse a reference's copy, images, illustrations, logos or licensed typefaces. Each specimen must name what you leave behind.
 3. **Budget.** Plan for about 12 metered tool calls (see the budget below). Count every metered call you make, including ones that error. Batch: `get_image` takes up to 6 ids, `get_inspiration` takes a list.
 4. **Boards are opt-in.** Never call `save_to_board`, `create_board` or `add_to_board` unless the user asks.
-5. **Naming.** Call the source "the Inspiration library" or "Inspiration by VASA.Works". Link items as `https://inspiration.vasa.works/item/<id>` and by the `image_url` values the tools return. Never link a third-party site as an item's origin. Font foundry or license pages and board URLs are fine.
+5. **Naming.** Call the product PANO. Link items as `https://inspiration.vasa.works/item/<id>` and by the `image_url` values the tools return. Never link a third-party site as an item's origin. Font foundry or license pages and board URLs are fine.
 
 ## Step 0: Setup check
 
@@ -142,17 +142,17 @@ Tell the user, briefly:
 - The references used: id, title and link `https://inspiration.vasa.works/item/<id>`, each with the one thing it contributed.
 - What the last inspector round still flags, if anything.
 - Roughly how many metered calls the run used, and any step that was skipped or degraded (server errors, the `image_url` fallback, quota).
-- Offer: "Want me to save these references to an Inspiration board?" Only on yes, call `save_to_board(title, ids=[...])` and share the board URL it returns.
+- Offer: "Want me to save these references to a PANO board?" Only on yes, call `save_to_board(title, ids=[...])` and share the board URL it returns.
 
 ## Quota and errors
 
-Read `references/library-rules.md` the first time a tool returns an error, `quota_exhausted` or `capped`. The short version: `quota_exhausted` stops all metered calls (link https://inspiration.vasa.works/pricing, finish with what you have), `capped` means no further pages, `subscription_required` means sign in (Step 0), and the same server error on two different tools means degraded mode. Errored calls count toward the budget.
+Read `references/library-rules.md` the first time a tool returns an error, `quota_exhausted`, `capped` or a `usage` block. The short version: `quota_exhausted` stops all metered calls (link https://inspiration.vasa.works/pricing, finish with what you have), `capped` means no further pages, `subscription_required` means sign in (Step 0), and the same server error on two different tools means degraded mode. Errored calls count toward the budget. A result that carries `usage` (a free account with 10 or fewer calls left) switches the rest of the run to low-budget mode, also in that file: at most one more search and one `get_image` batch, no `similar_items`, `get_inspiration` or `render_specimen`, and tell the user how many calls are left.
 
 ## Without the library
 
 When the MCP is not connected (after giving the setup step once) and the user has not asked to connect first:
 
-- Say once, clearly: "Continuing without the Inspiration library, so this direction is not based on references."
+- Say once, clearly: "Continuing without PANO, so this direction is not based on references."
 - Skip Steps 2 to 4. Do not invent reference ids, titles, links or descriptions, and do not claim a look came from a reference.
 - Write `.inspiration/direction.md` from the brief alone, with "No references used" at the top. Keep the anti-goals and signature detail; they matter more without references.
 - Run Steps 6 to 8 as normal, using the rubric in `references/critique.md`.

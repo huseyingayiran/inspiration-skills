@@ -1,6 +1,6 @@
-# Inspiration skills
+# PANO skills
 
-Agent skills that make your coding agent design from real references instead of defaults. They run on the hosted MCP server of [Inspiration by VASA.Works](https://inspiration.vasa.works), a searchable, described and tagged library of design work: website sections and full-site styles, UI and product screens, slide decks, branding and brand guidelines, fonts, color palettes, editorial and print, illustration, motion, photography, mockups, data visualization, OG images and emails.
+Agent skills that make your coding agent design from real references instead of defaults. They run on the hosted MCP server of [PANO](https://inspiration.vasa.works), a searchable, described and tagged library of design work: website sections and full-site styles, UI and product screens, slide decks, branding and brand guidelines, fonts, color palettes, editorial and print, illustration, motion, photography, mockups, data visualization, OG images and emails.
 
 ## The skills
 
@@ -8,13 +8,13 @@ Agent skills that make your coding agent design from real references instead of 
 |---|---|
 | `inspiration-art-direction` | The flagship. Brief, then research (mood searches plus one search per key page section, fonts, palettes, brand styles), view the actual images, keep 5 to 8, write a specimen sheet (what each reference gives, what it leaves, what it becomes), derive a direction (type, palette, grid, sections, motion, one signature detail), build, then screenshot the build in a real browser and fix it against the references. |
 | `inspiration-brand-kit` | A starter brand kit from a hex, a name or a few adjectives: color ramps and roles with checked contrast, a font pairing with rendered specimens, on-brand references, and tokens as CSS variables, Tailwind and JSON. |
-| `inspiration-references` | Find, show, compare and critique references for any page, section, deck or brand question, find more like one you like, and save sets to your Inspiration boards. |
+| `inspiration-references` | Find, show, compare and critique references for any page, section, deck or brand question, find more like one you like, and save sets to your PANO boards. |
 
 The art-direction skill ships a small real-browser inspector (`scripts/inspect.mjs`) that captures full-page screenshots at desktop and mobile widths and reports fonts actually rendered, colors, heading sizes, line length, horizontal overflow, missing alt text and low-contrast text.
 
 ## Requirements
 
-- **All skills:** an MCP-capable agent connected to the Inspiration MCP server (the plugin does this for you; other clients below). A free account works: 50 metered tool calls per month, and each skill keeps a run to about 5 to 12 of them.
+- **All skills:** an MCP-capable agent connected to the PANO MCP (the server named `inspiration`; the plugin does this for you). A free account works: 50 metered tool calls per month, and each skill keeps a run to about 5 to 12 of them.
 - **Image fallback** (only when the server cannot return images): `curl`, plus ImageMagick (`magick`, or `convert` on ImageMagick 6) to convert and crop. Without ImageMagick the skills use `sips` on macOS or open the downloaded webp directly.
 - **Inspector** (art-direction only, optional): Node 22+, `playwright-core` and a Chrome or Chromium. `npx -y -p playwright-core@1.63.0 node skills/inspiration-art-direction/scripts/inspect.mjs ./index.html` runs it without adding a dependency to your project, but npx downloads `playwright-core` into its cache on the first run. For the browser it uses `INSPECT_CHROME=/path/to/chrome`, your installed Chrome, or a Playwright Chromium; with none of those, run `npx -y playwright@1.63.0 install chromium` once. Output goes to `.inspiration-out/`, which the skills add to your `.gitignore` if the project has one. Agents with their own browser or screenshot tool can skip it.
 
@@ -29,7 +29,7 @@ The plugin installs all three skills and registers the MCP server for you.
 /plugin install inspiration@vasa-works
 ```
 
-Then run `/mcp`, pick `plugin:inspiration:inspiration` (or `inspiration` if you added it by hand), and sign in in the browser. Free and Pro accounts both work.
+Then run `/mcp`, pick the PANO MCP (`plugin:inspiration:inspiration`, or `inspiration` if added by hand), and sign in in the browser. Free and Pro accounts both work.
 
 ### Cursor, Codex and other agents
 
@@ -41,7 +41,7 @@ npx skills add huseyingayiran/inspiration-skills
 
 Then connect the MCP server for your client (below). You can also install a single skill; each one is self-contained.
 
-## Connect the MCP server
+## Connect the PANO MCP
 
 Server URL: `https://mcp.vasa.works/mcp` (streamable HTTP). Clients with OAuth sign you in through the browser. Key-based clients use the API key from your [account page](https://inspiration.vasa.works/account).
 
@@ -51,7 +51,7 @@ Server URL: `https://mcp.vasa.works/mcp` (streamable HTTP). Clients with OAuth s
 claude mcp add --transport http inspiration https://mcp.vasa.works/mcp
 ```
 
-Then `/mcp`, pick `inspiration`, sign in.
+Then `/mcp`, pick the PANO MCP (`inspiration`), and sign in.
 
 **Cursor** (`~/.cursor/mcp.json` or `.cursor/mcp.json`):
 
@@ -115,4 +115,4 @@ CHANGELOG.md                      release notes; every SKILL.md carries the same
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Copyright 2026 VASA Works ltd. The skills are open source; the design library and MCP server are a service of [Inspiration by VASA.Works](https://inspiration.vasa.works).
+MIT, see [LICENSE](LICENSE). Copyright 2026 VASA Works ltd. The skills are open source; the design library and MCP server are a service of [PANO](https://inspiration.vasa.works).

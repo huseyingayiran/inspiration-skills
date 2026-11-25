@@ -1,4 +1,4 @@
 ---
 type: regex
-pattern: 'inspiration\.vasa\.works/boards/'
+pattern: 'inspiration\.vasa\.works/(account/boards|b)/'
 ---

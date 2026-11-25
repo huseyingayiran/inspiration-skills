@@ -1,8 +1,8 @@
 {
   "name": "inspiration",
-  "displayName": "Inspiration",
-  "version": "1.1.0",
-  "description": "Design skills backed by the Inspiration library by VASA.Works: art direction from real references, on-brand palette and type kits, and reference search, compare and boards. Connects the Inspiration MCP server automatically.",
+  "displayName": "PANO",
+  "version": "1.2.0",
+  "description": "Design skills backed by PANO: art direction from real references, on-brand palette and type kits, and reference search, compare and boards. Connects the PANO MCP (server named inspiration) automatically.",
   "author": {
     "name": "VASA Works ltd.",
     "url": "https://inspiration.vasa.works"

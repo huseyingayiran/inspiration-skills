@@ -2,7 +2,7 @@
   "tools": [
     {
       "name": "search_inspiration",
-      "description": "Search design inspiration. Hybrid-ranked (text relevance + semantic),\n    diversified, and compact by default (id, title, category/subtype,\n    image_url, score, why) \u2014 pass verbose=true for the full facet arrays.\n\n    To SHOW a result, call get_image(id): search returns URLs, not pixels.\n    More without repeats: pass `offset`, or `exclude_ids` with what you showed.\n    limit=1 answers \"just give me one\" and adds `alternates`.\n\n    query    natural language, e.g. \"dark editorial SaaS hero with oversized type\".\n    filters  exact-match AND across keys, any-of within a key. Keys: category,\n             subtype, theme, asset_status, style, color, typography, mood,\n             industry, tags, layout, components, elements. (subtype is\n             section_type for website-sections [hero, cta, pricing, footer...],\n             slide_role for slide-decks, asset_type elsewhere; for\n             color-palettes, temperature/harmony/hue-families live in `tags`.)\n             Call list_facets to see the real values before guessing.\n    brand    on-brand re-ranking: a website-styles id/slug (e.g. \"elevenlabs\")\n             or a profile dict (style[], color[], mood[], typography[],\n             industry[], tags[], palette[] hex, theme).\n    diversify near-duplicate suppression (same deck/brand/look) \u2014 leave on\n             unless you specifically want the clones.\n\n    Zero results come back with `suggestions` \u2014 retry with one of those.\n    ",
+      "description": "Search design inspiration. Hybrid-ranked (text relevance + semantic),\ndiversified, and compact by default (id, title, category/subtype,\nimage_url, score, why) \u2014 pass verbose=true for the full facet arrays.\n\nTo SHOW a result, call get_image(id): search returns URLs, not pixels.\nMore without repeats: pass `offset`, or `exclude_ids` with what you showed.\nlimit=1 answers \"just give me one\" and adds `alternates`.\n\nquery    natural language, e.g. \"dark editorial SaaS hero with oversized type\".\nfilters  exact-match AND across keys, any-of within a key. Keys: category,\n         subtype, theme, asset_status, style, color, typography, mood,\n         industry, tags, layout, components, elements. (subtype is\n         section_type for website-sections [hero, cta, pricing, footer...],\n         slide_role for slide-decks, asset_type elsewhere; for\n         color-palettes, temperature/harmony/hue-families live in `tags`.)\n         Call list_facets to see the real values before guessing.\nbrand    on-brand re-ranking: a website-styles id/slug (e.g. \"elevenlabs\")\n         or a profile dict (style[], color[], mood[], typography[],\n         industry[], tags[], palette[] hex, theme).\ndiversify near-duplicate suppression (same deck/brand/look) \u2014 leave on\n         unless you specifically want the clones.\n\nZero results come back with `suggestions` \u2014 retry with one of those.",
       "inputSchema": {
         "properties": {
           "query": {
@@ -111,7 +111,7 @@
     },
     {
       "name": "get_inspiration",
-      "description": "One item's full record \u2014 or several, in a single call.\n\n    Pass a single id for one record, or a LIST of ids (up to 20) to fetch a\n    whole set at once instead of one call per item. Scalar in, scalar out; list\n    in, you get {returned, items, missing} with items in the order you asked\n    and `missing` naming any id that wasn't found.\n\n    detail=\"standard\" (default) is almost always enough: frontmatter facets +\n    summary + body (capped) + public image/video URLs, with the huge payloads\n    slimmed (website-styles design_system reduced to colors/typography/spacing/\n    theme). detail=\"full\" returns everything and can be tens of KB per item.\n\n    similar=N also attaches the N most similar items to each record, so you\n    don't need a follow-up similar_items call.",
+      "description": "One item's full record \u2014 or several, in a single call.\n\nPass a single id for one record, or a LIST of ids (up to 20) to fetch a\nwhole set at once instead of one call per item. Scalar in, scalar out; list\nin, you get {returned, items, missing} with items in the order you asked\nand `missing` naming any id that wasn't found.\n\ndetail=\"standard\" (default) is almost always enough: frontmatter facets +\nsummary + body (capped) + public image/video URLs, with the huge payloads\nslimmed (website-styles design_system reduced to colors/typography/spacing/\ntheme). detail=\"full\" returns everything and can be tens of KB per item.\n\nsimilar=N also attaches the N most similar items to each record, so you\ndon't need a follow-up similar_items call.",
       "inputSchema": {
         "properties": {
           "id": {
@@ -147,7 +147,7 @@
     },
     {
       "name": "get_image",
-      "description": "Show an item's image \u2014 or up to 6 of them in one call.\n\n    Pass a single id for one image, or a LIST of ids to build a contact sheet\n    without one call per image. Batched results come back as a manifest block\n    first ({order, errors}) followed by the images IN THAT ORDER, so you can map\n    each picture back to its id; an id that failed appears only in `errors`.\n\n    Resolution defaults to 1600px for a single image and 1024px for a batch;\n    set max_px to override.",
+      "description": "Show an item's image \u2014 or up to 6 of them in one call.\n\nPass a single id for one image, or a LIST of ids to build a contact sheet\nwithout one call per image. Batched results come back as a manifest block\nfirst ({order, errors}) followed by the images IN THAT ORDER, so you can map\neach picture back to its id; an id that failed appears only in `errors`.\n\nResolution defaults to 1600px for a single image and 1024px for a batch;\nset max_px to override.",
       "inputSchema": {
         "properties": {
           "id": {
@@ -181,7 +181,7 @@
     },
     {
       "name": "similar_items",
-      "description": "Items most like the given one: shared palette (CIE76 delta-E), facets,\n    category/subtype/theme \u2014 diversified so results aren't one deck or brand.\n    Compact rows by default (id/title/category/subtype/image_url +\n    similar_score); verbose=true adds the full facet arrays.",
+      "description": "Items most like the given one: shared palette (CIE76 delta-E), facets,\ncategory/subtype/theme \u2014 diversified so results aren't one deck or brand.\nCompact rows by default (id/title/category/subtype/image_url +\nsimilar_score); verbose=true adds the full facet arrays.",
       "inputSchema": {
         "properties": {
           "id": {
@@ -214,7 +214,7 @@
     },
     {
       "name": "list_facets",
-      "description": "The controlled vocabulary you can filter on: facet values + counts for\n    subtype, style, color, mood, typography, industry, elements, layout and\n    components. Use it to turn a vague brief into real `filters`.\n\n    Scope it with `category` \u2014 library-wide counts are much larger and rarely\n    what you want. Only the `top` most common values per field come back\n    (default 25); `truncated` reports how many were cut, so treat the list as\n    \"most common\", not \"all\".\n\n    `tags` is open-vocabulary and tens of thousands of values wide, so it is\n    left out by default \u2014 ask for it explicitly with fields=[\"tags\"].",
+      "description": "The controlled vocabulary you can filter on: facet values + counts for\nsubtype, style, color, mood, typography, industry, elements, layout and\ncomponents. Use it to turn a vague brief into real `filters`.\n\nScope it with `category` \u2014 library-wide counts are much larger and rarely\nwhat you want. Only the `top` most common values per field come back\n(default 25); `truncated` reports how many were cut, so treat the list as\n\"most common\", not \"all\".\n\n`tags` is open-vocabulary and tens of thousands of values wide, so it is\nleft out by default \u2014 ask for it explicitly with fields=[\"tags\"].",
       "inputSchema": {
         "properties": {
           "category": {
@@ -278,8 +278,8 @@
       }
     },
     {
-      "name": "kit_target_for",
-      "description": "Map a library subtype (section_type/slide_role/page_role/composition) to the matching\n    VASA Starter Kit page, with match = direct | closest | none.",
+      "name": "find_starter_kit_page",
+      "description": "Find the matching VASA Starter Kit page for a library subtype\n(section_type/slide_role/page_role/composition). Returns match = direct | closest | none.",
       "inputSchema": {
         "properties": {
           "subtype": {
@@ -290,7 +290,7 @@
         "required": [
           "subtype"
         ],
-        "title": "kit_target_forArguments",
+        "title": "find_starter_kit_pageArguments",
         "type": "object"
       },
       "annotations": {
@@ -302,7 +302,7 @@
     },
     {
       "name": "render_specimen",
-      "description": "Render arbitrary text set in a font family (category=fonts) -> a PNG (base64 data + data_uri).\n    Use to preview how a real brand name or headline looks before committing. Returns an error\n    for Google Fonts stubs (no local binaries).",
+      "description": "Render arbitrary text set in a font family (category=fonts) -> a PNG (base64 data + data_uri).\nPreview a brand name or headline. If font files are unavailable, returns\nspecimen_unavailable; get_image can show the existing specimen instead.",
       "inputSchema": {
         "properties": {
           "id": {
@@ -335,7 +335,7 @@
     },
     {
       "name": "suggest_pairing",
-      "description": "Suggest complementary font families to pair with this one (e.g. a serif body for a sans\n    display), ranked by mood/style/tags overlap across the opposite classification.",
+      "description": "Suggest complementary font families to pair with this one (e.g. a serif body for a sans\ndisplay), ranked by mood/style/tags overlap across the opposite classification.",
       "inputSchema": {
         "properties": {
           "id": {
@@ -363,7 +363,7 @@
     },
     {
       "name": "generate_palette",
-      "description": "Generate a Relume-style 7-step tint/shade ramp from a brand hex color.\n\n    color    brand hex, e.g. \"#2E8B57\".\n    mode     \"clone\" (Relume-exact linear-RGB) or \"perceptual\" (OKLab, even lightness, stable hue).\n    neutral_tint_strength  0..1 \u2014 how strongly to tint the neutral gray ramp toward `color` (0 = pure gray).\n    find_similar  how many nearest curated Color Palettes to return (0 to skip).\n\n    Returns {color, mode, ramp[7], neutrals[7], contrast, roles, exports:{json,css,tailwind},\n    similar_palettes[]}. ramp/neutrals items are {name, group, hex, rgb}. contrast = WCAG 2.1\n    pairs over the ramp (best_text_pair, aa/aaa). roles = per-step role label. similar = nearest\n    color-palettes items by \u0394E. On invalid input, returns {\"error\": \"...\"} instead of raising.\n    ",
+      "description": "Generate a Relume-style 7-step tint/shade ramp from a brand hex color.\n\ncolor    brand hex, e.g. \"#2E8B57\".\nmode     \"clone\" (Relume-exact linear-RGB) or \"perceptual\" (OKLab, even lightness, stable hue).\nneutral_tint_strength  0..1 \u2014 how strongly to tint the neutral gray ramp toward `color` (0 = pure gray).\nfind_similar  how many nearest curated Color Palettes to return (0 to skip).\n\nReturns {color, mode, ramp[7], neutrals[7], contrast, roles, exports:{json,css,tailwind},\nsimilar_palettes[]}. ramp/neutrals items are {name, group, hex, rgb}. contrast = WCAG 2.1\npairs over the ramp (best_text_pair, aa/aaa). roles = per-step role label. similar = nearest\ncolor-palettes items by \u0394E. On invalid input, returns {\"error\": \"...\"} instead of raising.",
       "inputSchema": {
         "properties": {
           "color": {
@@ -405,7 +405,7 @@
     },
     {
       "name": "list_my_boards",
-      "description": "List the connected account's boards: id, slug, title, item count,\n    public/private, and a canonical URL for each (the public /b/<slug> share\n    page when published, else the private account editor).",
+      "description": "List the connected account's boards: id, slug, title, item count,\npublic/private, and a canonical URL for each (the public /b/<slug> share\npage when published, else the private account editor).",
       "inputSchema": {
         "properties": {},
         "title": "list_my_boardsArguments",
@@ -420,7 +420,7 @@
     },
     {
       "name": "create_board",
-      "description": "Create a board, optionally seeded with catalog item ids (from\n    search_inspiration/similar_items results).\n\n    Soft-dedups by title: if the account already has a board with the same\n    title (trimmed, case-insensitive), returns THAT board with a note instead\n    of creating a duplicate. Returns the canonical URL, title, item count, and\n    (when seeded) cover thumbnails.",
+      "description": "Create a board, optionally seeded with catalog item ids (from\nsearch_inspiration/similar_items results).\n\nSoft-dedups by title: if the account already has a board with the same\ntitle (trimmed, case-insensitive), returns THAT board with a note instead\nof creating a duplicate. Returns the canonical URL, title, item count, and\n(when seeded) cover thumbnails.",
       "inputSchema": {
         "properties": {
           "title": {
@@ -449,14 +449,14 @@
       },
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "idempotentHint": false,
         "openWorldHint": false
       }
     },
     {
       "name": "add_to_board",
-      "description": "Add catalog items to one of the account's boards (id or slug).\n\n    Idempotent: an item already in the board is reported under\n    `already_in_board`, without adding it again. Call only when the user asks\n    to add items. Returns the canonical URL, title, item count, and\n    cover thumbnails.",
+      "description": "Add catalog items to one of the account's boards (id or slug).\n\nIdempotent: an item already in the board is reported under\n`already_in_board`, without adding it again. Call only when the user asks\nto add items. Returns the canonical URL, title, item count, and\ncover thumbnails.",
       "inputSchema": {
         "properties": {
           "board": {
@@ -478,14 +478,14 @@
       },
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "idempotentHint": true,
         "openWorldHint": false
       }
     },
     {
       "name": "save_to_board",
-      "description": "Save designs to one of your boards, creating it if it doesn't exist yet.\n\n    Call only when the user explicitly asks to save designs. Pass `ids` from\n    a search, or `query`/`filters`/`category` to search and save in one step.\n\n    Reuses a matching title when found; lookup failures or concurrent creation\n    can create duplicates. Existing items return under `already_in_board`.\n    Returns the board URL, item count, and cover thumbnails.",
+      "description": "Save designs to one of your boards, creating it if it doesn't exist yet.\n\nCall only when the user explicitly asks to save designs. Pass `ids` from\na search, or `query`/`filters`/`category` to search and save in one step.\n\nReuses a matching title when found; lookup failures or concurrent creation\ncan create duplicates. Existing items return under `already_in_board`.\nReturns the board URL, item count, and cover thumbnails.",
       "inputSchema": {
         "properties": {
           "title": {
@@ -575,14 +575,14 @@
       },
       "annotations": {
         "readOnlyHint": false,
-        "destructiveHint": false,
+        "destructiveHint": true,
         "idempotentHint": false,
         "openWorldHint": false
       }
     },
     {
       "name": "get_board",
-      "description": "One board's metadata + items (id or slug accepted): title,\n    description, public/private, curator, and compact item rows\n    (id/title/category/subtype/image_url). Works for the caller's own boards\n    and for anyone else's PUBLIC boards.",
+      "description": "One board's metadata + items (id or slug accepted): title,\ndescription, public/private, curator, and compact item rows\n(id/title/category/subtype/image_url). Works for the caller's own boards\nand for anyone else's PUBLIC boards.",
       "inputSchema": {
         "properties": {
           "board": {
@@ -605,7 +605,7 @@
     },
     {
       "name": "analyze_palette",
-      "description": "Analyze any hex list (e.g. a brand's extracted colors) with the same detail\n    the Color Palettes catalog carries: WCAG 2.1 contrast pairs, swatch roles\n    (background/surface/primary/accent/text/...), temperature, harmony, hue families,\n    saturation/lightness stats, color descriptors, and nearest named colors. On invalid\n    input, returns {\"error\": \"...\"} instead of raising.",
+      "description": "Analyze any hex list (e.g. a brand's extracted colors) with the same detail\nthe Color Palettes catalog carries: WCAG 2.1 contrast pairs, swatch roles\n(background/surface/primary/accent/text/...), temperature, harmony, hue families,\nsaturation/lightness stats, color descriptors, and nearest named colors. On invalid\ninput, returns {\"error\": \"...\"} instead of raising.",
       "inputSchema": {
         "properties": {
           "hexes": {
@@ -629,7 +629,7 @@
     },
     {
       "name": "search_x_bookmarks",
-      "description": "Search the design references YOU bookmarked on X (Twitter) and imported into\n    your Inspiration account (Boards page -> Connect X). Matches tweet text and\n    author; empty query returns your most recent imports. Results carry image\n    URLs, the live post link, and the saved tweet text. Private to your account\n    \u2014 other users' bookmarks are never searchable.",
+      "description": "Search the design references YOU bookmarked on X (Twitter) and imported into\nyour PANO account (Boards page -> Connect X). Matches tweet text and\nauthor; empty query returns your most recent imports. Results carry image\nURLs, the live post link, and the saved tweet text. Private to your account\n\u2014 other users' bookmarks are never searchable.",
       "inputSchema": {
         "properties": {
           "query": {

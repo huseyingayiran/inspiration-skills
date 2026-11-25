@@ -88,8 +88,8 @@ Standard detail returns `palette` (hex list), `style`, `mood`, `industry`, `them
 
 Success: `{"id", "text", "format": "png", "mime_type": "image/png", "encoding": "base64", "data": "<base64>", "data_uri": "data:image/png;base64,..."}`. To save it, base64-decode `data` into `.inspiration/specimens/<name>.png`.
 
-Failure for families without local files: `{"error": "no local font files for '<id>' (likely a Google Fonts metadata stub)"}`. Fall back to `get_image(id)`.
+Failure when the font's files are missing (`specimen_unavailable`) or the render itself fails (`render_failed`): `{"error": "specimen_unavailable", "message": "...", "id": "fonts/<id>", "image_url": "..."}`. Treat both the same. This is common, and the failed call is still metered. Fall back to `get_image(id)`, which shows the library's own specimen, not the user's text.
 
 ## Errors
 
-Quota, error codes, server errors and degraded mode are in `library-rules.md`. Specific to these tools: palette tools return `{"error": "<prose>"}` on a bad hex or list (fix the input once), and `render_specimen` fails for families without local files (fall back to `get_image(id)`, above).
+Quota, error codes, server errors and degraded mode are in `library-rules.md`. Specific to these tools: palette tools return `{"error": "<prose>"}` on a bad hex or list (fix the input once), and `render_specimen` returns `specimen_unavailable` or `render_failed` when a font cannot be rendered (fall back to `get_image(id)`, above).

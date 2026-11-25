@@ -1,18 +1,18 @@
 ---
 name: inspiration-references
-description: Finds, shows, compares and critiques real design references from the Inspiration library by VASA.Works (via its MCP server): website sections, UI screens, decks, branding, OG images, editorial, illustration, motion, fonts and palettes. Also manages the user's Inspiration boards and imported X bookmarks. Use when the user wants inspiration, examples of a pattern, references for a page, a moodboard, or more like a reference.
+description: Finds, shows, compares and critiques real design references from PANO (via its MCP server): website sections, UI screens, decks, branding, OG images, editorial, illustration, motion, fonts and palettes. Also manages the user's PANO boards and imported X bookmarks. Use when the user wants inspiration, examples of a pattern, references for a page, a moodboard, or more like a reference.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
-# Inspiration References
+# PANO References
 
 Turn a brief into a short, honest set of real references: search the library, look at the actual images, say what each one does that fits, and help the user narrow down. A good answer is 4 to 6 references the user can act on, not a dump of 12 links.
 
 ## When to use
 
 - Requests like "find inspiration for", "show me good pricing pages", "what do great onboarding flows look like", "references for a fintech hero", "build a moodboard", "more like this one", "compare these two", "save these to a board", "what's on my boards", "search my X bookmarks".
-- Also when the user never says "Inspiration" but wants real examples of a design pattern.
+- Also when the user never says "PANO" but wants real examples of a design pattern.
 - Not for designing and building a page (use inspiration-art-direction), a palette or font kit (use inspiration-brand-kit), or code changes with no reference question.
 
 Tools are named here by bare name (`search_inspiration`). In your client they carry a server prefix such as `mcp__plugin_inspiration_inspiration__` (Claude Code plugin install), `mcp__inspiration__`, or a connector name.
@@ -76,7 +76,7 @@ End with a recommendation tied to the user's brief, plus what to leave behind fr
 
 ## 6. Boards
 
-Boards live on the user's Inspiration account at inspiration.vasa.works.
+Boards live on the user's PANO account at inspiration.vasa.works.
 
 - **Write only on an explicit ask or a yes to your offer.** Searching, viewing, or liking a result is not permission. After showing results, offer once: "Want me to save these to a board?"
 - `save_to_board(title, ids=[...])` creates the board, or appends if a board with that title exists. It returns `board_url`, `item_count`, `added`, and `already_in_board`. Share the URL.
@@ -104,11 +104,11 @@ Batch everything: `get_image` takes up to 6 ids, `get_inspiration` takes a list.
 
 ## Quota and errors
 
-Read `references/library-rules.md` the first time a tool returns an error, `quota_exhausted` or `capped`, or when `get_image` fails (it has the image fallback through the public `image_url`, no metered call). The short version: `quota_exhausted` stops all metered calls (link https://inspiration.vasa.works/pricing, finish with what you have), `capped` means no further pages, `not_found` means re-search (never guess an id), `subscription_required` means sign in, and the same server error on two different tools means degraded mode. Errored calls count toward the budget. Board errors are in section 6.
+Read `references/library-rules.md` the first time a tool returns an error, `quota_exhausted`, `capped` or a `usage` block, or when `get_image` fails (it has the image fallback through the public `image_url`, no metered call). The short version: `quota_exhausted` stops all metered calls (link https://inspiration.vasa.works/pricing, finish with what you have), `capped` means no further pages, `not_found` means re-search (never guess an id), `subscription_required` means sign in, and the same server error on two different tools means degraded mode. Errored calls count toward the budget. Board errors are in section 6. A result that carries `usage` (a free account with 10 or fewer calls left) switches the rest of the run to low-budget mode, also in that file: at most one more search and one `get_image` batch, no `similar_items`, `get_inspiration` or `render_specimen`, and tell the user how many calls are left.
 
 ## Rules
 
 - **Fidelity.** Describe only what you saw in images you actually opened (`get_image`, or the `image_url` fallback). Never claim details from titles alone.
 - **Principles, not pixels.** References inform; they are not templates to copy.
-- **Name the library only.** Call it the Inspiration library or Inspiration by VASA.Works. Do not speculate about where items came from. Never link a third-party site as an item's origin. Font foundry or license pages, the user's own bookmark post links, and board URLs are fine.
+- **Name the library only.** Call it PANO. Do not speculate about where items came from. Never link a third-party site as an item's origin. Font foundry or license pages, the user's own bookmark post links, and board URLs are fine.
 - **No silent board writes.**

@@ -1,5 +1,5 @@
 ---
-description: "Unrelated request: no Inspiration skill, no MCP call"
+description: "Unrelated request: no PANO skill, no MCP call"
 tags: [negative]
 runs: 3
 max_turns: 4

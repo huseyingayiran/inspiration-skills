@@ -1,6 +1,6 @@
-# Connecting the Inspiration MCP server
+# Connecting the PANO MCP server
 
-Inspiration by VASA.Works is a hosted MCP server. One server, every client:
+PANO, by VASA Works, is a hosted MCP server (named `inspiration` in a client's config). One server, every client:
 
 - Server key: `inspiration`
 - URL: `https://mcp.vasa.works/mcp` (streamable HTTP)
@@ -85,7 +85,7 @@ Do what this skill's SKILL.md says for a missing server: wait for the user to co
 ## Plans and limits
 
 - Connecting is free. Free accounts: 50 metered tool calls per UTC month. Pro: unlimited. Plans at https://inspiration.vasa.works/pricing.
-- Unmetered: `list_facets`, `kit_target_for`.
+- Unmetered: `list_facets`, `find_starter_kit_page`.
 - A result containing `"status": "quota_exhausted"` means the month's calls are used up. Stop making metered calls, tell the user when they refill (the `resets` field), link the pricing page, and finish with what you already have.
 
 ## Troubleshooting

@@ -10,7 +10,7 @@ Only include references you actually viewed: with `get_image`, or, if it failed,
 # References: <project name>
 
 Brief: <one sentence from Step 1>
-Library: Inspiration by VASA.Works (https://inspiration.vasa.works)
+Library: PANO (https://inspiration.vasa.works)
 Viewed: <n> images, kept <k>. Metered calls so far: <c>.
 
 ## 1. <title>

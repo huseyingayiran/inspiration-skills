@@ -1,11 +1,11 @@
 ---
 name: inspiration-brand-kit
-description: Builds a starter brand kit from a hex color, brand name, adjectives or an existing site, using the Inspiration library by VASA.Works (via its MCP server). Color ramps, semantic roles with checked WCAG contrast, a font pairing with rendered specimens, on-brand references, and design tokens (CSS, Tailwind, JSON). Use for a brand kit, palette, tokens, type system or font pairing, even if only one piece is asked for.
+description: Builds a starter brand kit from a hex color, brand name, adjectives or an existing site, using PANO (via its MCP server). Color ramps, semantic roles with checked WCAG contrast, a font pairing with rendered specimens, on-brand references, and design tokens (CSS, Tailwind, JSON). Use for a brand kit, palette, tokens, type system or font pairing, even if only one piece is asked for.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
-# Inspiration Brand Kit
+# PANO Brand Kit
 
 Turn a seed (hex, brand name, adjectives, or an existing site) into a small, usable brand system: palette, type, references, and tokens a codebase can import. Every value in the kit comes from a tool result or from your own reasoning that you state as such. Nothing is invented and attributed to the library.
 
@@ -64,8 +64,8 @@ Then define semantic roles yourself: background, surface, border, text, text-mut
    Font `subtype` is the classification: `sans`, `serif`, `slab`, `mono`, `script`, `display`, `handwritten`. Use one or two filters at most; zero results come back with `suggestions` to retry.
 2. Pair it: `suggest_pairing(id="<headline font id>", limit=6)`. Each pair has `pairing_score` and `recommended_use`. Only use a pair as body or UI text when `recommended_use` supports it (the tool says so in its `usage_note`).
 3. Check licensing and weights in one call: `get_inspiration(["<headline id>", "<body id>"], detail="full")`. The `enrichment` block has `license`, `foundry`, `weights`, `has_italic`, `is_variable`, `recommended_use`. See `references/type-and-licensing.md`.
-4. Preview with the user's real words: `render_specimen(id, text="<their brand name or actual headline>", size=72)`. It returns a base64 PNG (`data`, `data_uri`). Use real copy, not lorem ipsum. If the user gave no name or copy, use one plain sentence their product would plausibly say (for example a fintech: "Move money with confidence") and call it a placeholder. A second render for a body sentence at `size=24` is optional.
-   - `render_specimen` errors for families with no local font files (typically Google Fonts families). Then `get_image(font id)` shows the library's own specimen instead.
+4. Look at both faces in one call: `get_image(["<headline id>", "<body id>"])` shows the library's own specimens.
+   - Only when the user asks to see their own words set in the font, also call `render_specimen(id, text="<their brand name or actual headline>", size=72)`. It returns a base64 PNG (`data`, `data_uri`). It often answers `specimen_unavailable` (or `render_failed`), and that call is still metered, so never call it by default and never twice for the same font. On that error say the user's text was not rendered and rely on the specimen you already viewed.
    - Describe only what the rendered image shows (contrast, x-height, width, terminals). Never describe a typeface from its name alone.
 
 If the fonts search still errors after one retry with fewer filters, the later type steps have no id to work with: never guess a font id. Pick the pair from your own knowledge, label it "not from the library; license unverified", give the license as you understand it and tell the user to confirm it with the foundry, skip specimens, and do not describe letterforms you have not seen. Offer to re-run the type step later.
@@ -104,7 +104,7 @@ If the search errors with `brand` set, retry once without it: put color names (n
 
 ## 8. Write the kit
 
-Write into `.inspiration/` at the project root (create it; other Inspiration skills read these files). If files already exist, read them and update in place rather than overwrite blindly.
+Write into `.inspiration/` at the project root (create it; other PANO skills read these files). If files already exist, read them and update in place rather than overwrite blindly.
 
 - `.inspiration/brand-kit.md`: the human guide.
 - `.inspiration/tokens.css`: CSS custom properties, ramp plus semantic aliases.
@@ -125,19 +125,20 @@ Free accounts have 50 metered calls per UTC month. A full kit should take about 
 |---|---|
 | generate_palette | 1 |
 | search fonts, suggest_pairing, get_inspiration (licenses) | 3 |
-| render_specimen | 1 (2 with a body sample) |
+| get_image on the two font ids | 1 |
+| render_specimen | 0 (1 only when the user asks for their own text) |
 | analyze_palette on the final set | 1 |
 | reference search, batched get_image | 2 |
 
-A named brand adds about 2 (search plus get_inspiration). `list_facets` and `kit_target_for` are unmetered. Batch: `get_inspiration` takes a list, `get_image` takes up to 6 ids.
+A named brand adds about 2 (search plus get_inspiration). `list_facets` and `find_starter_kit_page` are unmetered. Batch: `get_inspiration` takes a list, `get_image` takes up to 6 ids.
 
 ## Quota and errors
 
-Read `references/library-rules.md` the first time a tool returns an error, `quota_exhausted` or `capped`. The short version: `quota_exhausted` stops all metered calls (link https://inspiration.vasa.works/pricing, finish the kit from what you have and mark unchecked parts), a palette tool's prose error means fix the input once, `not_found` means re-search (never guess an id), `subscription_required` means sign in, and the same server error on two different tools means degraded mode. Errored calls count toward the budget. If `list_facets` errors, keep using the font `subtype` values above and the moods in `references/type-and-licensing.md`. Tool result shapes are in `references/tool-shapes.md`.
+Read `references/library-rules.md` the first time a tool returns an error, `quota_exhausted`, `capped` or a `usage` block. The short version: `quota_exhausted` stops all metered calls (link https://inspiration.vasa.works/pricing, finish the kit from what you have and mark unchecked parts), a palette tool's prose error means fix the input once, `not_found` means re-search (never guess an id), `subscription_required` means sign in, and the same server error on two different tools means degraded mode. Errored calls count toward the budget. If `list_facets` errors, keep using the font `subtype` values above and the moods in `references/type-and-licensing.md`. Tool result shapes are in `references/tool-shapes.md`. A result that carries `usage` (a free account with 10 or fewer calls left) switches the rest of the run to low-budget mode, also in that file: at most one more search and one `get_image` batch, no `similar_items`, `get_inspiration` or `render_specimen`, and tell the user how many calls are left.
 
 ## Rules
 
 - **Fidelity.** Describe only what is visible in images you fetched. Titles and tags are not evidence of how something looks.
 - **Principles, not pixels.** Learn from references; never lift logos, copy, images, or licensed typefaces into the user's work.
-- **Name the library only.** Call it the Inspiration library or Inspiration by VASA.Works. Do not speculate about where items came from. Never link a third-party site as an item's origin. Font foundry or license pages, the user's own bookmark post links, and board URLs are fine.
+- **Name the library only.** Call it PANO. Do not speculate about where items came from. Never link a third-party site as an item's origin. Font foundry or license pages, the user's own bookmark post links, and board URLs are fine.
 - **No silent writes to boards.** Searching or viewing does not authorize a board write.
