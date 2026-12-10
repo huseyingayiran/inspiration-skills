@@ -1,5 +1,5 @@
 ---
 type: regex
-pattern: 'inspiration\.vasa\.works/item/'
+pattern: '(pano|inspiration)\.vasa\.works/item/'
 match: not_contains
 ---

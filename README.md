@@ -1,6 +1,6 @@
 # PANO skills
 
-Agent skills that make your coding agent design from real references instead of defaults. They run on the hosted MCP server of [PANO](https://inspiration.vasa.works), a searchable, described and tagged library of design work: website sections and full-site styles, UI and product screens, slide decks, branding and brand guidelines, fonts, color palettes, editorial and print, illustration, motion, photography, mockups, data visualization, OG images and emails.
+Agent skills that make your coding agent design from real references instead of defaults. They run on the hosted MCP server of [PANO](https://pano.vasa.works), a searchable, described and tagged library of design work: website sections and full-site styles, UI and product screens, slide decks, branding and brand guidelines, fonts, color palettes, editorial and print, illustration, motion, photography, mockups, data visualization, OG images and emails.
 
 ## The skills
 
@@ -14,7 +14,7 @@ The art-direction skill ships a small real-browser inspector (`scripts/inspect.m
 
 ## Requirements
 
-- **All skills:** an MCP-capable agent connected to the PANO MCP (the server named `inspiration`; the plugin does this for you). A free account works: 50 metered tool calls per month, and each skill keeps a run to about 5 to 12 of them.
+- **All skills:** an MCP-capable agent connected to the PANO MCP (the server named `inspiration`; the plugin does this for you). New accounts start with a 14-day free trial of everything in Pro, no card needed. Each skill keeps a run to about 5 to 12 tool calls.
 - **Image fallback** (only when the server cannot return images): `curl`, plus ImageMagick (`magick`, or `convert` on ImageMagick 6) to convert and crop. Without ImageMagick the skills use `sips` on macOS or open the downloaded webp directly.
 - **Inspector** (art-direction only, optional): Node 22+, `playwright-core` and a Chrome or Chromium. `npx -y -p playwright-core@1.63.0 node skills/inspiration-art-direction/scripts/inspect.mjs ./index.html` runs it without adding a dependency to your project, but npx downloads `playwright-core` into its cache on the first run. For the browser it uses `INSPECT_CHROME=/path/to/chrome`, your installed Chrome, or a Playwright Chromium; with none of those, run `npx -y playwright@1.63.0 install chromium` once. Output goes to `.inspiration-out/`, which the skills add to your `.gitignore` if the project has one. Agents with their own browser or screenshot tool can skip it.
 
@@ -29,7 +29,7 @@ The plugin installs all three skills and registers the MCP server for you.
 /plugin install inspiration@vasa-works
 ```
 
-Then run `/mcp`, pick the PANO MCP (`plugin:inspiration:inspiration`, or `inspiration` if added by hand), and sign in in the browser. Free and Pro accounts both work.
+Then run `/mcp`, pick the PANO MCP (`plugin:inspiration:inspiration`, or `inspiration` if added by hand), and sign in in the browser. Accounts on the free trial and on Pro both work.
 
 ### Cursor, Codex and other agents
 
@@ -43,7 +43,7 @@ Then connect the MCP server for your client (below). You can also install a sing
 
 ## Connect the PANO MCP
 
-Server URL: `https://mcp.vasa.works/mcp` (streamable HTTP). Clients with OAuth sign you in through the browser. Key-based clients use the API key from your [account page](https://inspiration.vasa.works/account).
+Server URL: `https://mcp.vasa.works/mcp` (streamable HTTP). Clients with OAuth sign you in through the browser. Key-based clients use the API key from your [account page](https://pano.vasa.works/account).
 
 **Claude Code** (only if you skipped the plugin):
 
@@ -80,9 +80,9 @@ Set `INSPIRATION_API_KEY` to your key, or leave the line out and run `codex mcp 
 
 **ChatGPT:** Settings, Apps and Connectors, create a connector with `https://mcp.vasa.works/mcp` and OAuth, sign in, enable it in a chat.
 
-## Free and Pro
+## Free trial, then Pro
 
-Connecting is free. A free account includes 50 metered tool calls per UTC month; browsing the vocabulary (`list_facets`) does not count. A full art-direction run is budgeted at about 12 calls. Pro is unlimited. See [pricing](https://inspiration.vasa.works/pricing). When the free calls run out, the skills say so and finish with what they already have.
+Every PANO account gets a 14-day free trial of everything in Pro, with no card. During the trial and on Pro there is no call allowance; a full art-direction run still keeps to about 12 calls so it stays fast. After the trial, PANO needs Pro: see [pricing](https://pano.vasa.works/pricing). If the trial has ended, the tools answer `plan_required` instead of results. The skills then stop calling the library, tell you, and finish with what they already have. The connection stays in place and nothing in your account is deleted.
 
 ## Example prompts
 
@@ -115,4 +115,4 @@ CHANGELOG.md                      release notes; every SKILL.md carries the same
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Copyright 2026 VASA Works ltd. The skills are open source; the design library and MCP server are a service of [PANO](https://inspiration.vasa.works).
+MIT, see [LICENSE](LICENSE). Copyright 2026 VASA Works ltd. The skills are open source; the design library and MCP server are a service of [PANO](https://pano.vasa.works).

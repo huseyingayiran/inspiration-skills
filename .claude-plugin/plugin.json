@@ -1,13 +1,13 @@
 {
   "name": "inspiration",
   "displayName": "PANO",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Design skills backed by PANO: art direction from real references, on-brand palette and type kits, and reference search, compare and boards. Connects the PANO MCP (server named inspiration) automatically.",
   "author": {
     "name": "VASA Works ltd.",
-    "url": "https://inspiration.vasa.works"
+    "url": "https://pano.vasa.works"
   },
-  "homepage": "https://inspiration.vasa.works",
+  "homepage": "https://pano.vasa.works",
   "repository": "https://github.com/huseyingayiran/inspiration-skills",
   "license": "MIT",
   "keywords": [

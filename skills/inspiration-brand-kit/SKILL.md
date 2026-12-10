@@ -2,7 +2,7 @@
 name: inspiration-brand-kit
 description: Builds a starter brand kit from a hex color, brand name, adjectives or an existing site, using PANO (via its MCP server). Color ramps, semantic roles with checked WCAG contrast, a font pairing with rendered specimens, on-brand references, and design tokens (CSS, Tailwind, JSON). Use for a brand kit, palette, tokens, type system or font pairing, even if only one piece is asked for.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # PANO Brand Kit
@@ -65,7 +65,7 @@ Then define semantic roles yourself: background, surface, border, text, text-mut
 2. Pair it: `suggest_pairing(id="<headline font id>", limit=6)`. Each pair has `pairing_score` and `recommended_use`. Only use a pair as body or UI text when `recommended_use` supports it (the tool says so in its `usage_note`).
 3. Check licensing and weights in one call: `get_inspiration(["<headline id>", "<body id>"], detail="full")`. The `enrichment` block has `license`, `foundry`, `weights`, `has_italic`, `is_variable`, `recommended_use`. See `references/type-and-licensing.md`.
 4. Look at both faces in one call: `get_image(["<headline id>", "<body id>"])` shows the library's own specimens.
-   - Only when the user asks to see their own words set in the font, also call `render_specimen(id, text="<their brand name or actual headline>", size=72)`. It returns a base64 PNG (`data`, `data_uri`). It often answers `specimen_unavailable` (or `render_failed`), and that call is still metered, so never call it by default and never twice for the same font. On that error say the user's text was not rendered and rely on the specimen you already viewed.
+   - Only when the user asks to see their own words set in the font, also call `render_specimen(id, text="<their brand name or actual headline>", size=72)`. It returns a base64 PNG (`data`, `data_uri`). It often answers `specimen_unavailable` (or `render_failed`), and that call is then wasted, so never call it by default and never twice for the same font. On that error say the user's text was not rendered and rely on the specimen you already viewed.
    - Describe only what the rendered image shows (contrast, x-height, width, terminals). Never describe a typeface from its name alone.
 
 If the fonts search still errors after one retry with fewer filters, the later type steps have no id to work with: never guess a font id. Pick the pair from your own knowledge, label it "not from the library; license unverified", give the license as you understand it and tell the user to confirm it with the foundry, skip specimens, and do not describe letterforms you have not seen. Offer to re-run the type step later.
@@ -98,7 +98,7 @@ get_image([up to 6 ids])
 
 If the search errors with `brand` set, retry once without it: put color names (not hexes, e.g. "royal blue, navy, white") and mood words into `query`, and keep `industry` as a filter.
 
-**If `get_image` fails,** view the results through the image fallback in `references/library-rules.md` (public `image_url`, no metered call).
+**If `get_image` fails,** view the results through the image fallback in `references/library-rules.md` (public `image_url`, no tool call needed).
 
 `brand` can also be a website-styles slug (`brand="elevenlabs"`) when the direction is a named brand. Use `ui-product` for app work and `branding` for identity work. For each reference, write one line on what it visibly does that the kit should learn from (type scale, color proportion, density). If a result only partly fits, say which part. Never describe an image you did not fetch.
 
@@ -117,9 +117,9 @@ Templates, naming, and the type scale are in `references/kit-format.md`. Follow 
 
 End with one line offering to save the references to a board. Only call `save_to_board(title="<brand> brand kit", ids=[...])` after the user says yes. It returns the board URL; share it.
 
-## Budget
+## Call plan
 
-Free accounts have 50 metered calls per UTC month. A full kit should take about 8:
+There is no call allowance on a trial or on Pro, but keep runs lean: every call costs time and context. A full kit should take about 8:
 
 | Step | Calls |
 |---|---|
@@ -130,11 +130,11 @@ Free accounts have 50 metered calls per UTC month. A full kit should take about 
 | analyze_palette on the final set | 1 |
 | reference search, batched get_image | 2 |
 
-A named brand adds about 2 (search plus get_inspiration). `list_facets` and `find_starter_kit_page` are unmetered. Batch: `get_inspiration` takes a list, `get_image` takes up to 6 ids.
+A named brand adds about 2 (search plus get_inspiration). Batch: `get_inspiration` takes a list, `get_image` takes up to 6 ids.
 
-## Quota and errors
+## Plan status and errors
 
-Read `references/library-rules.md` the first time a tool returns an error, `quota_exhausted`, `capped` or a `usage` block. The short version: `quota_exhausted` stops all metered calls (link https://inspiration.vasa.works/pricing, finish the kit from what you have and mark unchecked parts), a palette tool's prose error means fix the input once, `not_found` means re-search (never guess an id), `subscription_required` means sign in, and the same server error on two different tools means degraded mode. Errored calls count toward the budget. If `list_facets` errors, keep using the font `subtype` values above and the moods in `references/type-and-licensing.md`. Tool result shapes are in `references/tool-shapes.md`. A result that carries `usage` (a free account with 10 or fewer calls left) switches the rest of the run to low-budget mode, also in that file: at most one more search and one `get_image` batch, no `similar_items`, `get_inspiration` or `render_specimen`, and tell the user how many calls are left.
+Read `references/library-rules.md` the first time a tool returns an error, `plan_required` or `capped`, or when a result carries a `notice`. The short version: `plan_required` means the account's free trial has ended and PANO needs Pro. Stop calling PANO tools, tell the user (nothing in their account is deleted, and the connection stays), give `upgrade_url` if the result has one, and finish the kit from what you have, marking unchecked parts. A `notice` (the trial ends soon) is passed on once. A palette tool's prose error means fix the input once, `not_found` means re-search (never guess an id), `subscription_required` means sign in, and the same server error on two different tools means degraded mode. If `list_facets` errors, keep using the font `subtype` values above and the moods in `references/type-and-licensing.md`. Tool result shapes are in `references/tool-shapes.md`.
 
 ## Rules
 

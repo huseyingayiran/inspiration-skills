@@ -1,6 +1,6 @@
 # Research recipes
 
-How to spend about 12 metered calls well. Read the brief and page argument from Step 1 first.
+How to spend about 12 tool calls well. Read the brief and page argument from Step 1 first.
 
 ## What the library holds
 
@@ -23,7 +23,7 @@ How to spend about 12 metered calls well. Read the brief and page argument from 
 | `og-images` | Social share cards |
 | `emails` | Email layouts (`subtype` is the email type) |
 
-## Vocabulary first (free)
+## Vocabulary first
 
 Call `list_facets(category="website-sections")` once. It returns the most common values for `subtype`, `style`, `color`, `mood`, `typography`, `layout`, `components` and `industry`. Use those exact strings in `filters`. `tags` is open vocabulary and left out unless you ask for `fields=["tags"]`.
 
@@ -44,7 +44,7 @@ Common values (confirm with `list_facets`, the live list wins):
 - Filters are AND across keys and any-of within a key: `{"subtype": ["pricing", "pricing-table"], "theme": ["dark"]}`.
 - Over-filtering returns nothing. Start with `subtype` plus at most one other key; add more only if results are too broad.
 - `brand="<website-styles slug>"` re-ranks results toward an existing brand. Use it when the user has a brand that matches a library style.
-- More without repeats: `exclude_ids=[...]` with ids already seen. Avoid paging with `offset` on free accounts.
+- More without repeats: `exclude_ids=[...]` with ids already seen. Prefer this to paging with `offset`.
 
 ## Recipes by page type
 
@@ -96,11 +96,13 @@ Each recipe lists the searches; add `exclude_ids` as you go.
 
 Optional. After the first `get_image` batch, pick the strongest candidate you have actually seen and call `similar_items(id, limit=12)`. It returns palette and facet neighbors, often from other categories. Use it to find one reference the text searches would not reach, and put its best picks in the second image batch. One call is enough; skip it if the first batch already has range.
 
-## Budget table
+## Call table
 
-| Step | Free plan (50 calls a month) | Pro |
+A trial or Pro account has no call allowance. The default plan keeps a run fast and its context small; widen it only when the user asks for a broader search.
+
+| Step | Default | Wider (on request) |
 |---|---|---|
-| `list_facets` | 1 (unmetered) | 1 to 2 (unmetered) |
+| `list_facets` | 1 | 1 to 2 |
 | Mood searches | 1 to 2 | 2 to 3 |
 | Section searches | 2 to 3 | 3 to 5 |
 | Cross-category search | 1 | 1 to 2 |
@@ -108,10 +110,10 @@ Optional. After the first `get_image` batch, pick the strongest candidate you ha
 | `get_image` (6 ids each) | 2 | 2 to 3 |
 | `get_inspiration` (list of ids) | 1 | 1 |
 | Palette tools | 0 to 1 | 1 |
-| **Total metered** | **7 to 11, about 12 with one retry** | **about 20** |
+| **Total (without `list_facets`)** | **7 to 11, about 12 with one retry** | **about 20** |
 
-A free user can run this skill about four times a month. Tell the user roughly how many calls the run used.
+Tell the user roughly how many calls the run used.
 
-## Quota and errors
+## Plan status and errors
 
-See `library-rules.md`: quota, `capped`, zero results, error codes, degraded mode and the image fallback. If `list_facets` errors, keep using the common values above (especially `subtype`) in `filters`.
+See `library-rules.md`: `plan_required`, `notice`, `capped`, zero results, error codes, degraded mode and the image fallback. If `list_facets` errors, keep using the common values above (especially `subtype`) in `filters`.

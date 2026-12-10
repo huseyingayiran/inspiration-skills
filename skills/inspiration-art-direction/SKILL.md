@@ -2,7 +2,7 @@
 name: inspiration-art-direction
 description: Art-directs and builds websites, landing pages, app screens and decks from real references in PANO (via its MCP server). Researches and views references, writes a specimen sheet and a design direction, builds, then screenshots the build and fixes it against the references. Use when the user wants a page designed, redesigned or restyled, or says the result looks generic or templated.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # PANO art direction
@@ -23,9 +23,9 @@ Turn a brief into a page that looks considered, by working from real references 
 
 1. **Fidelity.** Describe only what you saw in an image you actually opened (from `get_image`, or its `image_url` fallback). Titles, `why` strings and facets are leads, not evidence. Never cite a reference you did not view.
 2. **Never copy.** Take principles, not pixels. Do not lift a layout wholesale, and never reuse a reference's copy, images, illustrations, logos or licensed typefaces. Each specimen must name what you leave behind.
-3. **Budget.** Plan for about 12 metered tool calls (see the budget below). Count every metered call you make, including ones that error. Batch: `get_image` takes up to 6 ids, `get_inspiration` takes a list.
+3. **Call plan.** Plan for about 12 tool calls (see the plan below). A trial or Pro account has no call allowance, but every call costs time and context, so count them, including ones that error. Batch: `get_image` takes up to 6 ids, `get_inspiration` takes a list.
 4. **Boards are opt-in.** Never call `save_to_board`, `create_board` or `add_to_board` unless the user asks.
-5. **Naming.** Call the product PANO. Link items as `https://inspiration.vasa.works/item/<id>` and by the `image_url` values the tools return. Never link a third-party site as an item's origin. Font foundry or license pages and board URLs are fine.
+5. **Naming.** Call the product PANO. Link items as `https://pano.vasa.works/item/<id>` and by the `image_url` values the tools return. Never link a third-party site as an item's origin. Font foundry or license pages and board URLs are fine.
 
 ## Step 0: Setup check
 
@@ -52,20 +52,20 @@ Write this as the first block of `.inspiration/direction.md` so the user can cor
 
 ## Step 2: Research plan
 
-Read `references/research.md` for query recipes per page type, filter examples and the budget table. Default plan:
+Read `references/research.md` for query recipes per page type, filter examples and the call table. Default plan:
 
-| # | Call | Metered | Purpose |
-|---|---|---|---|
-| a | `list_facets(category="website-sections")` | no | Real vocabulary for `subtype`, `style`, `mood`, `layout`, `typography` |
-| b | 1 to 2 mood searches | yes | The overall feel, across categories (no `category` or `website-sections`) |
-| c | 2 to 3 section searches | yes | One per key section, `category="website-sections"`, `filters={"subtype": ["hero"]}` etc. |
-| d | 1 cross-category search | yes | Texture: `fonts`, `website-styles`, `branding` or `editorial-print`, whichever the brief needs most |
-| e | optional 1 `similar_items(id)`, after the first `get_image` batch | yes | Widen and drift from the strongest candidate you have actually seen; skip it if the first batch already has range |
-| f | 2 `get_image([...6 ids])` | yes | See the shortlist |
-| g | 1 `get_inspiration([kept ids])` | yes | Palette hexes, typography notes, full descriptions of the kept set |
-| h | optional `analyze_palette` or `generate_palette` | yes | Check or extend the palette |
+| # | Call | Purpose |
+|---|---|---|
+| a | `list_facets(category="website-sections")` | Real vocabulary for `subtype`, `style`, `mood`, `layout`, `typography` |
+| b | 1 to 2 mood searches | The overall feel, across categories (no `category` or `website-sections`) |
+| c | 2 to 3 section searches | One per key section, `category="website-sections"`, `filters={"subtype": ["hero"]}` etc. |
+| d | 1 cross-category search | Texture: `fonts`, `website-styles`, `branding` or `editorial-print`, whichever the brief needs most |
+| e | optional 1 `similar_items(id)`, after the first `get_image` batch | Widen and drift from the strongest candidate you have actually seen; skip it if the first batch already has range |
+| f | 2 `get_image([...6 ids])` | See the shortlist |
+| g | 1 `get_inspiration([kept ids])` | Palette hexes, typography notes, full descriptions of the kept set |
+| h | optional `analyze_palette` or `generate_palette` | Check or extend the palette |
 
-That is 7 to 11 metered calls (b to h), so the budget of about 12 leaves room for one retry. If the user says they are on Pro, you may add section searches or a third image batch, but the kept set stays 5 to 8.
+That is 7 to 11 calls (b to h), so the plan of about 12 leaves room for one retry. If the user asks for a wider search, you may add section searches or a third image batch, but the kept set stays 5 to 8.
 
 Search hygiene:
 
@@ -80,7 +80,7 @@ From the search results, build a candidate list of up to 12 ids. Pick for range 
 ## Step 3: View and shortlist
 
 1. Call `get_image` with up to 6 candidate ids per call, at most 2 calls. The reply starts with a manifest (`order`, `errors`); map each image to its id by that order and drop ids listed in `errors`. Between the two batches, optionally run `similar_items` on the strongest image you have seen (Step 2, row e) and put its best picks in the second batch.
-   **If `get_image` fails,** view the candidates through the image fallback in `references/library-rules.md` (public `image_url`, no metered call).
+   **If `get_image` fails,** view the candidates through the image fallback in `references/library-rules.md` (public `image_url`, no tool call needed).
 2. Look at each image properly: structure, type (classification, scale contrast, case, tracking), color fields and accents, density, imagery, the one unusual move.
 3. Keep 5 to 8. Every kept reference must earn a role: mood, hero, a named section, type, palette or texture. Cut near-duplicates and anything you cannot say something specific about.
 4. Call `get_inspiration` once with the kept ids (list) for palette hexes and typography notes. Treat its text as supporting detail; your own viewing wins where they differ. If it errors, do not retry: sample hexes from the images you opened (for example `magick <n>.png -resize 200x200 -colors 6 -format %c histogram:info:-`, which needs ImageMagick; without it, estimate from what you see and say so), say in the sheet that hexes were sampled, and judge typography from the pixels.
@@ -89,7 +89,7 @@ From the search results, build a candidate list of up to 12 ids. Pick for range 
 
 Write `.inspiration/references.md` using the exact format in `references/specimen-sheet.md`. For each kept reference:
 
-- id, title, role, link `https://inspiration.vasa.works/item/<id>`, and the `image_url`.
+- id, title, role, link `https://pano.vasa.works/item/<id>`, and the `image_url`.
 - **Seen:** 2 to 4 concrete visible facts.
 - **Takes:** the principle you borrow, stated so it could apply to a different subject.
 - **Leaves:** what you deliberately do not use (its layout, copy, imagery, brand marks, typefaces, anything wrong for this brief).
@@ -103,7 +103,7 @@ Derive the direction from the specimens. Do not reach for a preset style. Write 
 
 1. **Concept line.** One sentence that a designer could argue with, e.g. "a field guide, not a dashboard".
 2. **Anti-goals.** 3 to 5 things this page must not look like (include the generic default you would otherwise produce: centered hero, purple gradient, three icon cards, and so on, if they do not serve the brief).
-3. **Type system.** Families and roles (display, text, UI, optional mono), a size scale with px at 1440 and 390 wide, line heights, tracking, case. Use fonts the project can legally load (open-licensed families or the user's licensed fonts). A library font item informs classification and pairing; it does not grant a license. If budget allows, `suggest_pairing` on a font id helps.
+3. **Type system.** Families and roles (display, text, UI, optional mono), a size scale with px at 1440 and 390 wide, line heights, tracking, case. Use fonts the project can legally load (open-licensed families or the user's licensed fonts). A library font item informs classification and pairing; it does not grant a license. If the run has room, `suggest_pairing` on a font id helps.
 4. **Palette.** Hexes with roles (ground, surface, text, muted text, accent, state colors) and the contrast of each text pair. Optionally run `analyze_palette(hexes)` or `generate_palette(color)` for a ramp.
 5. **Layout and grid.** Columns, max content width, gutters, section spacing rhythm, alignment rules, breakpoints.
 6. **Sections.** The ordered page, each with its job, the content it carries from the inventory, and the specimen it draws on.
@@ -139,14 +139,14 @@ Stop when every rubric line scores 2, after round 3, or when a round changes not
 Tell the user, briefly:
 
 - What was built and where, and the concept line.
-- The references used: id, title and link `https://inspiration.vasa.works/item/<id>`, each with the one thing it contributed.
+- The references used: id, title and link `https://pano.vasa.works/item/<id>`, each with the one thing it contributed.
 - What the last inspector round still flags, if anything.
-- Roughly how many metered calls the run used, and any step that was skipped or degraded (server errors, the `image_url` fallback, quota).
+- Roughly how many tool calls the run used, and any step that was skipped or degraded (server errors, the `image_url` fallback, `plan_required`).
 - Offer: "Want me to save these references to a PANO board?" Only on yes, call `save_to_board(title, ids=[...])` and share the board URL it returns.
 
-## Quota and errors
+## Plan status and errors
 
-Read `references/library-rules.md` the first time a tool returns an error, `quota_exhausted`, `capped` or a `usage` block. The short version: `quota_exhausted` stops all metered calls (link https://inspiration.vasa.works/pricing, finish with what you have), `capped` means no further pages, `subscription_required` means sign in (Step 0), and the same server error on two different tools means degraded mode. Errored calls count toward the budget. A result that carries `usage` (a free account with 10 or fewer calls left) switches the rest of the run to low-budget mode, also in that file: at most one more search and one `get_image` batch, no `similar_items`, `get_inspiration` or `render_specimen`, and tell the user how many calls are left.
+Read `references/library-rules.md` the first time a tool returns an error, `plan_required` or `capped`, or when a result carries a `notice`. The short version: `plan_required` means the account's free trial has ended and PANO needs Pro. Stop calling PANO tools, tell the user (nothing in their account is deleted, and the connection stays), give `upgrade_url` if the result has one, and finish the run with what you already have; if no reference was viewed yet, continue as in "Without the library" below. A `notice` (the trial ends soon) is passed on once. `capped` means no further pages, `subscription_required` means sign in (Step 0), and the same server error on two different tools means degraded mode.
 
 ## Without the library
 
@@ -160,8 +160,8 @@ When the MCP is not connected (after giving the setup step once) and the user ha
 ## Reference files
 
 - `references/setup.md`: connecting the MCP per client (Claude Code, Claude.ai, ChatGPT, Cursor, Codex, others).
-- `references/library-rules.md`: quota, `capped`, error codes, degraded mode and the image fallback.
-- `references/research.md`: query recipes per page type, filter examples, budget table.
+- `references/library-rules.md`: plan status (`plan_required`, `notice`), `capped`, error codes, degraded mode and the image fallback.
+- `references/research.md`: query recipes per page type, filter examples, call table.
 - `references/specimen-sheet.md`: exact specimen format with a worked example.
 - `references/critique.md`: rubric and the look-and-fix loop in detail.
 - `scripts/inspect.mjs`: real-browser inspector. Needs Node 22+, Playwright or playwright-core (npx downloads it on first run) and a Chrome or Chromium.

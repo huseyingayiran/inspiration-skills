@@ -4,7 +4,7 @@ PANO, by VASA Works, is a hosted MCP server (named `inspiration` in a client's c
 
 - Server key: `inspiration`
 - URL: `https://mcp.vasa.works/mcp` (streamable HTTP)
-- Auth: OAuth sign-in in the browser (discovered automatically by clients that support it), or an API key sent as `Authorization: Bearer <API key>`. Keys live at https://inspiration.vasa.works/account.
+- Auth: OAuth sign-in in the browser (discovered automatically by clients that support it), or an API key sent as `Authorization: Bearer <API key>`. Keys live at https://pano.vasa.works/account.
 
 ## Is it connected?
 
@@ -82,13 +82,13 @@ Any client that speaks streamable HTTP MCP works: point it at `https://mcp.vasa.
 
 Do what this skill's SKILL.md says for a missing server: wait for the user to connect, or continue without the library. Whenever you continue without it, say clearly that no library references were used, and never invent item ids, titles, palettes, or image descriptions.
 
-## Plans and limits
+## Trial and Pro
 
-- Connecting is free. Free accounts: 50 metered tool calls per UTC month. Pro: unlimited. Plans at https://inspiration.vasa.works/pricing.
-- Unmetered: `list_facets`, `find_starter_kit_page`.
-- A result containing `"status": "quota_exhausted"` means the month's calls are used up. Stop making metered calls, tell the user when they refill (the `resets` field), link the pricing page, and finish with what you already have.
+- Every PANO account gets a 14-day free trial of everything in Pro, with no card. After the trial, PANO needs Pro. Plans at https://pano.vasa.works/pricing.
+- On a trial or on Pro there is no call allowance.
+- When the trial has ended and the account is not on Pro, every tool answers `{"status": "plan_required", "reason": "trial_ended", ...}`. The connection stays connected and nothing in the account is deleted. Handle it as `library-rules.md` says: stop calling PANO tools, tell the user, and finish with what you already have.
 
 ## Troubleshooting
 
-- `{"error": "subscription_required"}`, `"invalid_api_key"`, or `"unauthorized"`: connected but not signed in, or the key is missing or wrong. Sign in again (`/mcp` in Claude Code) or copy the key fresh from https://inspiration.vasa.works/account, then repeat the client step above.
+- `{"error": "subscription_required"}`, `"invalid_api_key"`, or `"unauthorized"`: connected but not signed in, or the key is missing or wrong. Sign in again (`/mcp` in Claude Code) or copy the key fresh from https://pano.vasa.works/account, then repeat the client step above.
 - Tools still missing after setup: restart the client or open a new chat; check the server is enabled in the client's MCP or connector list.

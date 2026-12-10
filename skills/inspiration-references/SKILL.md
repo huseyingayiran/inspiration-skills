@@ -2,7 +2,7 @@
 name: inspiration-references
 description: Finds, shows, compares and critiques real design references from PANO (via its MCP server): website sections, UI screens, decks, branding, OG images, editorial, illustration, motion, fonts and palettes. Also manages the user's PANO boards and imported X bookmarks. Use when the user wants inspiration, examples of a pattern, references for a page, a moodboard, or more like a reference.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # PANO References
@@ -35,7 +35,7 @@ search_inspiration(
 
 - `filters` are AND across keys and any-of within a key. One to three keys is usually right; more keys mostly produce zero results.
 - `subtype` means section type for website-sections (`hero`, `pricing`, `cta`, `footer`...), slide role for slide-decks (`cover`, `traction`, `the-ask`...), and asset type elsewhere (`logo`, `poster`, `dashboard`...). Values and recipes per category: `references/search-recipes.md`.
-- When the brief is vague or you are unsure of a value, call `list_facets(category=..., top=25)`. It is unmetered. If it errors, keep using the values in `references/search-recipes.md` in `filters`; drop a filter only if that search returns zero results.
+- When the brief is vague or you are unsure of a value, call `list_facets(category=..., top=25)`. It is cheap and fast. If it errors, keep using the values in `references/search-recipes.md` in `filters`; drop a filter only if that search returns zero results.
 - If the user names a brand whose look they want, pass `brand="<website-styles slug>"` to re-rank toward it, or a profile dict (`palette`, `style`, `mood`, `typography`, `industry`, `tags`, `theme`).
 - Zero results return `suggestions`. Retry once with a suggestion or with one filter removed; tell the user what you relaxed.
 
@@ -76,7 +76,7 @@ End with a recommendation tied to the user's brief, plus what to leave behind fr
 
 ## 6. Boards
 
-Boards live on the user's PANO account at inspiration.vasa.works.
+Boards live on the user's PANO account at pano.vasa.works.
 
 - **Write only on an explicit ask or a yes to your offer.** Searching, viewing, or liking a result is not permission. After showing results, offer once: "Want me to save these to a board?"
 - `save_to_board(title, ids=[...])` creates the board, or appends if a board with that title exists. It returns `board_url`, `item_count`, `added`, and `already_in_board`. Share the URL.
@@ -89,22 +89,22 @@ Boards live on the user's PANO account at inspiration.vasa.works.
 
 If the user mentions their own bookmarks or saved posts, call `search_x_bookmarks(query, limit=10)`. It searches only their imported bookmarks. A `"status": "not_connected"` result includes `connect_url`; pass it on. Results carry tweet text, image URLs, and a post link. Describe an image only if you could actually view it; otherwise quote the saved text and say you have not seen the image.
 
-## Budget
+## Call plan
 
-Free accounts get 50 metered calls per UTC month. A typical request takes 3 to 5:
+There is no call allowance on a trial or on Pro, but keep runs lean: every call costs time and context. A typical request takes 3 to 5:
 
 | Step | Calls |
 |---|---|
-| list_facets (only if vague) | 0, unmetered |
+| list_facets (only if vague) | 0 or 1 |
 | search_inspiration | 1 (2 with one retry) |
 | get_image, one batch of up to 6 | 1 |
 | one follow-up (more, similar, compare, save) | 1 or 2 |
 
 Batch everything: `get_image` takes up to 6 ids, `get_inspiration` takes a list. Never loop one call per item.
 
-## Quota and errors
+## Plan status and errors
 
-Read `references/library-rules.md` the first time a tool returns an error, `quota_exhausted`, `capped` or a `usage` block, or when `get_image` fails (it has the image fallback through the public `image_url`, no metered call). The short version: `quota_exhausted` stops all metered calls (link https://inspiration.vasa.works/pricing, finish with what you have), `capped` means no further pages, `not_found` means re-search (never guess an id), `subscription_required` means sign in, and the same server error on two different tools means degraded mode. Errored calls count toward the budget. Board errors are in section 6. A result that carries `usage` (a free account with 10 or fewer calls left) switches the rest of the run to low-budget mode, also in that file: at most one more search and one `get_image` batch, no `similar_items`, `get_inspiration` or `render_specimen`, and tell the user how many calls are left.
+Read `references/library-rules.md` the first time a tool returns an error, `plan_required` or `capped`, when a result carries a `notice`, or when `get_image` fails (it has the image fallback through the public `image_url`, no tool call needed). The short version: `plan_required` means the account's free trial has ended and PANO needs Pro, so stop calling PANO tools, tell the user (nothing in their account is deleted, and the connection stays), give `upgrade_url` if the result has one, and finish with what you have. A `notice` (the trial ends soon) is passed on once. `capped` means no further pages, `not_found` means re-search (never guess an id), `subscription_required` means sign in, and the same server error on two different tools means degraded mode. Board errors are in section 6.
 
 ## Rules
 

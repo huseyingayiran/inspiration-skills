@@ -32,7 +32,7 @@ Read `enrichment.license` and `enrichment.foundry` from `get_inspiration(ids, de
 | A foundry license (commercial, desktop, webfont, app) | Needs a paid license per use (web traffic, app embedding, desktop seats). Link them to the foundry, and offer a free alternative. |
 | Missing or unclear | Say it is unverified and ask them to check with the foundry before shipping. |
 
-For every commercial pick, give one free alternative with a similar structure, and verify it exists in the library if you have budget (one `search_inspiration` call in `fonts`), otherwise name it from your own knowledge and say so. If the user's brand record (website-styles `design_system.typography`) lists a `substitute`, that is a good first candidate.
+For every commercial pick, give one free alternative with a similar structure, and verify it exists in the library if the run has room (one `search_inspiration` call in `fonts`), otherwise name it from your own knowledge and say so. If the user's brand record (website-styles `design_system.typography`) lists a `substitute`, that is a good first candidate.
 
 Never embed, upload, or redistribute font files. The tokens reference families by name with a fallback stack.
 

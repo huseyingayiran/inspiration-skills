@@ -10,13 +10,13 @@ Only include references you actually viewed: with `get_image`, or, if it failed,
 # References: <project name>
 
 Brief: <one sentence from Step 1>
-Library: PANO (https://inspiration.vasa.works)
-Viewed: <n> images, kept <k>. Metered calls so far: <c>.
+Library: PANO (https://pano.vasa.works)
+Viewed: <n> images, kept <k>. Tool calls so far: <c>.
 
 ## 1. <title>
 - id: `<category>/<slug>`
 - role: mood | hero | <section name> | type | palette | texture
-- link: https://inspiration.vasa.works/item/<category>/<slug>
+- link: https://pano.vasa.works/item/<category>/<slug>
 - image: <image_url as returned by search_inspiration>
 - seen: <2 to 4 concrete visible facts>
 - takes: <the principle you borrow, phrased so it could apply to another subject>
@@ -45,7 +45,7 @@ Viewed: <n> images, kept <k>. Metered calls so far: <c>.
 ## 1. ReadMe dark hero with serif headline and docs preview
 - id: `website-sections/readme-main-hero-design`
 - role: hero
-- link: https://inspiration.vasa.works/item/website-sections/readme-main-hero-design
+- link: https://pano.vasa.works/item/website-sections/readme-main-hero-design
 - image: https://images.vasa.works/...webp
 - seen: Deep navy hero panel under a slim light navbar. Two-line white serif
   headline with the last word set in italic, a one-line sans subhead, and a
