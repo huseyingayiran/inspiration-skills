@@ -2,7 +2,7 @@
 name: inspiration-brand-kit
 description: Builds a starter brand kit from a hex color, brand name, adjectives or an existing site, using PANO (via its MCP server). Color ramps, semantic roles with checked WCAG contrast, a font pairing with rendered specimens, on-brand references, and design tokens (CSS, Tailwind, JSON). Use for a brand kit, palette, tokens, type system or font pairing, even if only one piece is asked for.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # PANO Brand Kit

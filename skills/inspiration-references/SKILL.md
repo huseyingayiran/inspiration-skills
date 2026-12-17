@@ -2,7 +2,7 @@
 name: inspiration-references
 description: Finds, shows, compares and critiques real design references from PANO (via its MCP server): website sections, UI screens, decks, branding, OG images, editorial, illustration, motion, fonts and palettes. Also manages the user's PANO boards and imported X bookmarks. Use when the user wants inspiration, examples of a pattern, references for a page, a moodboard, or more like a reference.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # PANO References

@@ -49,14 +49,35 @@ Settings, then Apps and Connectors, then create a connector. Paste `https://mcp.
 
 ### Cursor
 
-Add to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project):
+**Cursor CLI with the PANO plugin**
+
+Start a session with `cursor-agent --plugin-dir /full/path/to/pano` or use the installed plugin. The bundled connection uses the name `plugin-PANO-inspiration`. A separate login for `inspiration` does not authorize the bundled connection.
+
+If sign-in is required, use the same project and CLI profile throughout. Temporarily merge `"plugin-PANO-inspiration": {"type": "http", "url": "https://mcp.vasa.works/mcp"}` into `mcpServers` in the project's `.cursor/mcp.json`. Preserve existing entries. Run the commands below and complete browser sign-in on the same machine when prompted.
+
+```sh
+cursor-agent mcp enable plugin-PANO-inspiration
+cursor-agent mcp login plugin-PANO-inspiration
+cursor-agent mcp list-tools plugin-PANO-inspiration
+```
+
+Once `search_inspiration` appears, remove only the temporary entry you added and start a fresh plugin session. The standalone CLI commands read explicit configurations, so verify the plugin from the session after cleanup. Keep tokens out of project files.
+
+**Cursor CLI with standalone skills**
+
+Use the manual `inspiration` entry below. Run `cursor-agent mcp enable inspiration`, then `cursor-agent mcp login inspiration` and complete browser sign-in.
+
+**Cursor editor:**
+
+With the PANO plugin enabled, connect its `inspiration` server in MCP settings, sign in through the browser and open a new chat. The plugin registers the server. Skip manual setup if it is already listed.
+
+For skills installed separately, add this entry to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project), then connect and sign in. Keep API keys out of project files.
 
 ```json
 {
   "mcpServers": {
     "inspiration": {
-      "url": "https://mcp.vasa.works/mcp",
-      "headers": { "Authorization": "Bearer YOUR_API_KEY" }
+      "url": "https://mcp.vasa.works/mcp"
     }
   }
 }

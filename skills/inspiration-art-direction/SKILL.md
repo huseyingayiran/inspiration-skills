@@ -2,7 +2,7 @@
 name: inspiration-art-direction
 description: Art-directs and builds websites, landing pages, app screens and decks from real references in PANO (via its MCP server). Researches and views references, writes a specimen sheet and a design direction, builds, then screenshots the build and fixes it against the references. Use when the user wants a page designed, redesigned or restyled, or says the result looks generic or templated.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # PANO art direction

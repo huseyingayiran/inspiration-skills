@@ -2,6 +2,11 @@
 
 Versions follow semver. The plugin and every skill share one version: each `SKILL.md` carries it as `metadata.version`, so a skill installed on its own still says which release it came from.
 
+## 1.4.0
+
+- Added a local Cursor plugin named `pano` with art direction, brand kits and reference search. It uses the same skills and `inspiration` MCP configuration as the Claude Code plugin.
+- Documented browser sign-in for the bundled Cursor CLI connection, including the temporary `plugin-PANO-inspiration` entry used for first-time authorization. The plugin supplies its own server configuration after sign-in.
+
 ## 1.3.0
 
 - PANO now lives at https://pano.vasa.works. Every link in the skills, the references, the README, the plugin manifests and the eval mocks points there. The MCP server URL (`https://mcp.vasa.works/mcp`), the server name `inspiration` and the plugin and skill names are unchanged.

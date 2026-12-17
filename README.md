@@ -31,7 +31,55 @@ The plugin installs all three skills and registers the MCP server for you.
 
 Then run `/mcp`, pick the PANO MCP (`plugin:inspiration:inspiration`, or `inspiration` if added by hand), and sign in in the browser. Accounts on the free trial and on Pro both work.
 
-### Cursor, Codex and other agents
+### Cursor CLI
+
+Download the `pano-cursor` ZIP from [GitHub Releases](https://github.com/huseyingayiran/inspiration-skills/releases/latest) and extract it. Keep the hidden files. The standalone CLI works without the desktop app. From your project, run:
+
+```sh
+cursor-agent --plugin-dir /full/path/to/pano
+```
+
+Replace the example path with the extracted `pano` folder. For persistent installation, you can put that folder under `~/.cursor/plugins/local/` and start `cursor-agent` normally. Choose one installation method.
+
+#### First sign-in for the bundled server
+
+Cursor CLI identifies the plugin connection as `plugin-PANO-inspiration`. A login for a manually added `inspiration` server is separate. If the plugin asks for authentication, follow these steps from the same project and CLI profile.
+
+1. The CLI login command looks for an explicit server entry. Temporarily add the following entry to the project's `.cursor/mcp.json`. If the file exists, merge only the new entry under `mcpServers`. Preserve existing settings.
+
+   ```json
+   {
+     "mcpServers": {
+       "plugin-PANO-inspiration": {
+         "type": "http",
+         "url": "https://mcp.vasa.works/mcp"
+       }
+     }
+   }
+   ```
+
+2. Run the following commands in order. Complete PANO sign-in in a browser on the same machine when prompted.
+
+   ```sh
+   cursor-agent mcp enable plugin-PANO-inspiration
+   cursor-agent mcp login plugin-PANO-inspiration
+   cursor-agent mcp list-tools plugin-PANO-inspiration
+   ```
+
+3. Once the list includes `search_inspiration`, remove only the temporary entry you added. Keep credentials out of project files. Start a new plugin session in the same project. The plugin now supplies the server configuration. The separate `mcp list-tools` command may stop finding it after cleanup.
+4. Ask "Find two ceramics studio homepage references in PANO, show both images and compare their layouts." Approve the read-only search and image tools if asked. This example leaves your boards unchanged.
+
+### Cursor editor (local plugin)
+
+The PANO plugin includes all three skills and the `inspiration` MCP server. Use one installation method. If you already added the skills or server by hand, disable the duplicate entries before testing.
+
+1. Extract the `pano-cursor` ZIP from [GitHub Releases](https://github.com/huseyingayiran/inspiration-skills/releases/latest). Copy the plugin folder to `~/.cursor/plugins/local/pano/`, including the hidden files. Check that `pano/.cursor-plugin/plugin.json`, `pano/.mcp.json` and `pano/skills/` sit at that level.
+2. Reload the editor window. In Customize, check that PANO is enabled. Connect its `inspiration` server and sign in to PANO in your browser.
+3. Open a new chat and ask "Find two dark editorial hero sections with oversized type. Show me both and compare their layouts." This only reads references.
+
+If you prefer individual skills, use the instructions below and connect the server manually.
+
+### Codex and other agents (skills only)
 
 Install the skills:
 
@@ -53,18 +101,19 @@ claude mcp add --transport http inspiration https://mcp.vasa.works/mcp
 
 Then `/mcp`, pick the PANO MCP (`inspiration`), and sign in.
 
-**Cursor** (`~/.cursor/mcp.json` or `.cursor/mcp.json`):
+**Cursor** (manual setup only, in `~/.cursor/mcp.json` or `.cursor/mcp.json`):
 
 ```json
 {
   "mcpServers": {
     "inspiration": {
-      "url": "https://mcp.vasa.works/mcp",
-      "headers": { "Authorization": "Bearer YOUR_API_KEY" }
+      "url": "https://mcp.vasa.works/mcp"
     }
   }
 }
 ```
+
+Connect `inspiration` in the MCP settings and follow the browser sign-in. Keep API keys out of project files.
 
 **Codex** (`~/.codex/config.toml`):
 
@@ -97,10 +146,14 @@ Every PANO account gets a 14-day free trial of everything in Pro, with no card. 
 
 The skills take principles, not pixels. Every reference the art-direction skill keeps is written up with what it borrows and what it deliberately leaves behind. They never lift a layout wholesale, and never reuse a reference's copy, images, logos or licensed typefaces. References are only described from images the agent actually viewed.
 
-## Files
+## Files in the source repository
+
+The local Cursor ZIP includes the Cursor manifest, shared MCP configuration, logo, skills, README, changelog and license.
 
 ```
-.claude-plugin/plugin.json        plugin manifest
+.cursor-plugin/plugin.json        Cursor plugin manifest for PANO
+assets/logo.svg                   PANO icon
+.claude-plugin/plugin.json        Claude Code plugin manifest
 .claude-plugin/marketplace.json   marketplace "vasa-works" listing the plugin
 .mcp.json                         registers the inspiration MCP server
 skills/inspiration-art-direction/ SKILL.md, references/, scripts/inspect.mjs
@@ -112,6 +165,10 @@ CHANGELOG.md                      release notes; every SKILL.md carries the same
 
 `references/setup.md` and `references/library-rules.md` are identical in every skill on purpose, so each skill also works when installed on its own.
 
+
+## Privacy
+
+Searches and other PANO tool requests go to the hosted MCP server. Review the [Privacy Policy](https://pano.vasa.works/privacy) before connecting. The skills only save to a board when you ask.
 
 ## License
 
