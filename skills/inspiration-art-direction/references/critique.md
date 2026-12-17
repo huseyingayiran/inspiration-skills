@@ -10,7 +10,7 @@ Use this after every render. Judge the screenshots against the specimen sheet an
 4. Score the rubric and write the scores and up to 3 concrete issues in `.inspiration/direction.md` under "Round <n>". If you cannot save files, include the findings in the hand-off.
 5. Fix the most visible issues first and verify the affected elements at both widths. Stop when all lines score 2, after 3 rounds, or when a round changes nothing material. Report remaining issues.
 
-If there is no browser, review the source against the rubric and label the review as code-only. State which visual checks you skipped. Do not install tools as part of this review.
+If there is no browser, review the source against the rubric and label the review as code-only. State which visual checks you skipped. Use only the tools already available.
 
 ## Rubric
 

@@ -2,7 +2,7 @@
 name: inspiration-brand-kit
 description: Builds a starter brand kit from a hex color, brand name, adjectives or an existing site, using PANO (via its MCP server). Color ramps, semantic roles with checked WCAG contrast, font pairings with specimens, on-brand references, and design tokens (CSS, Tailwind, JSON). Use for a brand kit, palette, tokens, type system or font pairing, including standalone questions about which typeface to pair with an existing font for headlines or body text.
 metadata:
-  version: "1.4.1"
+  version: "1.4.2"
 ---
 
 # PANO Brand Kit
@@ -15,11 +15,11 @@ Turn a seed (hex, brand name, adjectives, or an existing site) into a small, usa
 - Also when the user asks for only one piece (just a palette, just fonts) or never says "brand kit".
 - Not for designing and building a whole page (use inspiration-art-direction) or browsing references alone (use inspiration-references).
 
-Tools are named here by bare name (`generate_palette`). In your client they carry a server prefix such as `mcp__plugin_inspiration_inspiration__` (Claude Code plugin install), `mcp__inspiration__`, or a connector name.
+Tools are named here by bare name (`generate_palette`). In your client they carry a server prefix such as `mcp__plugin_inspiration_inspiration__`, `mcp__inspiration__`, or a connector name.
 
 ## 1. Check setup
 
-Look for a tool named `search_inspiration` under any prefix. If the host lists tools as deferred, loading it through the host's tool search counts as available. If it is missing, read `references/setup.md`, give the user the one step for their client, and stop. If the user wants to continue without it, say plainly that the kit uses no library data, build palette and type from your own knowledge, and never invent item ids or references.
+Look for a tool named `search_inspiration` under any prefix. If the host lists tools as deferred, loading it through the host's tool search counts as available. If it is missing, read `references/setup.md`, give the user the PANO connection guide, and stop. If the user wants to continue without it, say plainly that the kit uses no library data, build palette and type from your own knowledge, and never invent item ids or references.
 
 ## 2. Scope the ask
 

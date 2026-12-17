@@ -2,7 +2,7 @@
 name: inspiration-art-direction
 description: Art-directs and builds websites, landing pages, app screens and decks from real references in PANO (via its MCP server). Researches and views references, writes a specimen sheet and a design direction, builds, then screenshots the build and fixes it against the references. Use when the user wants a page designed, redesigned or restyled, or says the result looks generic or templated.
 metadata:
-  version: "1.4.1"
+  version: "1.4.2"
 ---
 
 # PANO art direction
@@ -25,14 +25,14 @@ Turn a brief into a page that looks considered, by working from real references 
 2. **Never copy.** Take principles, not pixels. Do not lift a layout wholesale, and never reuse a reference's copy, images, illustrations, logos or licensed typefaces. Each specimen must name what you leave behind.
 3. **Call plan.** Plan for about 12 tool calls (see the plan below). A trial or Pro account has no call allowance, but every call costs time and context, so count them, including ones that error. Batch: `get_image` takes up to 6 ids, `get_inspiration` takes a list.
 4. **Boards are opt-in.** Never call `save_to_board`, `create_board` or `add_to_board` unless the user asks.
-5. **Naming.** Call the product PANO. Link items as `https://pano.vasa.works/item/<id>` and by the `image_url` values the tools return. Never link a third-party site as an item's origin. Font foundry or license pages and board URLs are fine.
+5. **Naming.** Call the product PANO. For item links, append `/item/<id>` to the PANO homepage linked in the plugin README. Use the exact id and `image_url` returned by the tools. Never link a third-party site as an item's origin. Font foundry or license pages and board URLs are fine.
 
 ## Step 0: Setup check
 
-Check whether a tool named `search_inspiration` is available under any server prefix (`mcp__plugin_inspiration_inspiration__` for a Claude Code plugin install, `mcp__inspiration__`, `mcp__Inspiration__`, a connector name, or bare). If the host lists tools as deferred, loading it through the host's tool search counts as available. Tools in this skill are named without prefix.
+Check whether a tool named `search_inspiration` is available under any server prefix (`mcp__plugin_inspiration_inspiration__` for this plugin, `mcp__inspiration__`, `mcp__Inspiration__`, a connector name, or bare). If the host lists tools as deferred, loading it through the host's tool search counts as available. Tools in this skill are named without prefix.
 
 - **Available:** continue.
-- **Missing:** read `references/setup.md` and give the user the single setup step for their client, once. Then continue in "Without the library" mode below, unless the user says they want to connect first.
+- **Missing:** read `references/setup.md` and give the user the PANO connection guide, once. Then continue in "Without the library" mode below, unless the user says they want to connect first.
 - A call returning `{"error": "subscription_required"}` means the server is connected but not signed in: give the sign-in step from `references/setup.md`.
 
 ## Step 1: Brief and subject inventory
@@ -91,7 +91,7 @@ From the search results, build a candidate list of up to 12 ids. Pick for range 
 
 For viewed references, write `.inspiration/references.md` using the format in `references/specimen-sheet.md`. For each kept reference:
 
-- id, title, role, link `https://pano.vasa.works/item/<id>`, and the `image_url`.
+- id, title, role, PANO item link, and the `image_url`.
 - **Seen:** 2 to 4 concrete visible facts.
 - **Takes:** the principle you borrow, stated so it could apply to a different subject.
 - **Leaves:** what you deliberately do not use (its layout, copy, imagery, brand marks, typefaces, anything wrong for this brief).
@@ -159,7 +159,7 @@ When the MCP is not connected (after giving the setup step once) and the user ha
 
 ## Reference files
 
-- `references/setup.md`: connecting the MCP per client (Claude Code, Claude.ai, ChatGPT, Cursor, Codex, others).
+- `references/setup.md`: PANO connection and browser sign-in.
 - `references/library-rules.md`: plan status (`plan_required`, `notice`), `capped`, error codes, degraded mode and the image fallback.
 - `references/research.md`: query recipes per page type, filter examples, call table.
 - `references/specimen-sheet.md`: exact specimen format with a worked example.

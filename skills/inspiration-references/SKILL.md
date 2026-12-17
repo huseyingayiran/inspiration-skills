@@ -2,7 +2,7 @@
 name: inspiration-references
 description: "Finds, shows, compares and critiques real design references from PANO (via its MCP server): website sections, UI screens, decks, branding, OG images, editorial, illustration, motion, fonts and palettes. Also manages the user's PANO boards and imported X bookmarks. Use when the user wants inspiration, examples of a pattern, references for a page, a moodboard, or more like a reference."
 metadata:
-  version: "1.4.1"
+  version: "1.4.2"
 ---
 
 # PANO References
@@ -15,11 +15,11 @@ Turn a brief into a short, honest set of real references: search the library, lo
 - Also when the user never says "PANO" but wants real examples of a design pattern.
 - Not for designing and building a page (use inspiration-art-direction), a palette or font kit (use inspiration-brand-kit), or code changes with no reference question.
 
-Tools are named here by bare name (`search_inspiration`). In your client they carry a server prefix such as `mcp__plugin_inspiration_inspiration__` (Claude Code plugin install), `mcp__inspiration__`, or a connector name.
+Tools are named here by bare name (`search_inspiration`). In your client they carry a server prefix such as `mcp__plugin_inspiration_inspiration__`, `mcp__inspiration__`, or a connector name.
 
 ## 1. Check setup
 
-Look for a tool named `search_inspiration` under any prefix. If the host lists tools as deferred, loading it through the host's tool search counts as available. If it is missing, read `references/setup.md`, give the user the one step for their client, and stop. If they want to continue anyway, say plainly that you cannot show library references and offer general guidance from your own knowledge. Never invent ids, titles, image URLs, or descriptions.
+Look for a tool named `search_inspiration` under any prefix. If the host lists tools as deferred, loading it through the host's tool search counts as available. If it is missing, read `references/setup.md`, give the user the PANO connection guide, and stop. If they want to continue anyway, say plainly that you cannot show library references and offer general guidance from your own knowledge. Never invent ids, titles, image URLs, or descriptions.
 
 ## 2. Translate the brief
 
@@ -79,7 +79,7 @@ End with a recommendation tied to the user's brief, plus what to leave behind fr
 
 ## 6. Boards
 
-Boards live on the user's PANO account at pano.vasa.works.
+Boards belong to the user's PANO account.
 
 - **Write only on an explicit ask or a yes to your offer.** Searching, viewing, or liking a result is not permission. After showing results, offer once: "Want me to save these to a board?"
 - `save_to_board(title, ids=[...])` creates the board, or appends if a board with that title exists. It returns `board_url`, `item_count`, `added`, and `already_in_board`. Share the URL.

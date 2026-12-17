@@ -95,7 +95,7 @@ These are the library's controlled values. `list_facets(category=...)` returns t
   "results": [
     {"id": "website-sections/readme-main-hero-design", "title": "...", "category": "website-sections",
      "subtype": "hero", "img_width": 1440, "img_height": 900,
-     "image_url": "https://images.vasa.works/...", "score": 0.97, "why": "dark, minimal, hero"}
+     "image_url": "<image URL returned by PANO>", "score": 0.97, "why": "dark, minimal, hero"}
   ],
   "total_estimate": 240,
   "best_match_id": "website-sections/readme-main-hero-design",
