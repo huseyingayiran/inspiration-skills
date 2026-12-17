@@ -8,7 +8,10 @@
     "url": "https://pano.vasa.works"
   },
   "homepage": "https://pano.vasa.works",
+  "documentationUrl": "https://pano.vasa.works/mcp",
+  "supportUrl": "https://pano.vasa.works/support",
   "privacyPolicyUrl": "https://pano.vasa.works/privacy",
+  "termsOfServiceUrl": "https://pano.vasa.works/terms",
   "repository": "https://github.com/huseyingayiran/inspiration-skills",
   "license": "MIT",
   "keywords": [
