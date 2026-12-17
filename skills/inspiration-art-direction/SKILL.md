@@ -2,7 +2,7 @@
 name: inspiration-art-direction
 description: Art-directs and builds websites, landing pages, app screens and decks from real references in PANO (via its MCP server). Researches and views references, writes a specimen sheet and a design direction, builds, then screenshots the build and fixes it against the references. Use when the user wants a page designed, redesigned or restyled, or says the result looks generic or templated.
 metadata:
-  version: "1.4.0"
+  version: "1.4.1"
 ---
 
 # PANO art direction
@@ -11,7 +11,7 @@ Turn a brief into a page that looks considered, by working from real references 
 
 - `.inspiration/references.md`: the specimen sheet (5 to 8 viewed references, what each gives you).
 - `.inspiration/direction.md`: the design direction, every decision traced to a specimen.
-- The build, plus screenshots and an inspector report under `.inspiration-out/`. If the project has a `.gitignore`, add `.inspiration-out/` to it before the first write there.
+- The build and, when browser tools are available, screenshots and a review under `.inspiration-out/`. If the project has a `.gitignore`, add `.inspiration-out/` to it before the first write there.
 
 ## When to use
 
@@ -21,7 +21,7 @@ Turn a brief into a page that looks considered, by working from real references 
 
 ## Hard rules
 
-1. **Fidelity.** Describe only what you saw in an image you actually opened (from `get_image`, or its `image_url` fallback). Titles, `why` strings and facets are leads, not evidence. Never cite a reference you did not view.
+1. **Fidelity.** Describe only what you saw in an image you actually opened (from `get_image`, or its `image_url` fallback). Titles, `why` strings and facets are leads, not evidence. Never cite an unviewed image as visual evidence.
 2. **Never copy.** Take principles, not pixels. Do not lift a layout wholesale, and never reuse a reference's copy, images, illustrations, logos or licensed typefaces. Each specimen must name what you leave behind.
 3. **Call plan.** Plan for about 12 tool calls (see the plan below). A trial or Pro account has no call allowance, but every call costs time and context, so count them, including ones that error. Batch: `get_image` takes up to 6 ids, `get_inspiration` takes a list.
 4. **Boards are opt-in.** Never call `save_to_board`, `create_board` or `add_to_board` unless the user asks.
@@ -80,14 +80,16 @@ From the search results, build a candidate list of up to 12 ids. Pick for range 
 ## Step 3: View and shortlist
 
 1. Call `get_image` with up to 6 candidate ids per call, at most 2 calls. The reply starts with a manifest (`order`, `errors`); map each image to its id by that order and drop ids listed in `errors`. Between the two batches, optionally run `similar_items` on the strongest image you have seen (Step 2, row e) and put its best picks in the second batch.
-   **If `get_image` fails,** view the candidates through the image fallback in `references/library-rules.md` (public `image_url`, no tool call needed).
+   **If `get_image` fails or returns only text,** try the public `image_url` as described in `references/library-rules.md`. A manifest with ids and no image content still counts as unviewed. If no images are available, request written descriptions with one `get_inspiration` batch for the best candidates and go to Step 4.
 2. Look at each image properly: structure, type (classification, scale contrast, case, tracking), color fields and accents, density, imagery, the one unusual move.
 3. Keep 5 to 8. Every kept reference must earn a role: mood, hero, a named section, type, palette or texture. Cut near-duplicates and anything you cannot say something specific about.
-4. Call `get_inspiration` once with the kept ids (list) for palette hexes and typography notes. Treat its text as supporting detail; your own viewing wins where they differ. If it errors, do not retry: sample hexes from the images you opened (for example `magick <n>.png -resize 200x200 -colors 6 -format %c histogram:info:-`, which needs ImageMagick; without it, estimate from what you see and say so), say in the sheet that hexes were sampled, and judge typography from the pixels.
+4. Call `get_inspiration` once with the kept ids (list) for palette hexes and typography notes. Use the images to resolve any differences. If the call fails, skip the retry. Sample colors with an available color picker or estimate from the image. Label sampled or estimated hexes in the sheet and judge typography from the pixels.
 
 ## Step 4: Specimen sheet
 
-Write `.inspiration/references.md` using the exact format in `references/specimen-sheet.md`. For each kept reference:
+**If no image could be viewed**, say so in the sheet and hand-off. Keep a separate "Library descriptions only" section in `.inspiration/references.md` with the exact ids and titles returned, the text PANO supplied and how it informed your proposals. Leave visual observations blank. Attribute those notes to PANO by id in the direction. Treat the design choices as proposals from the brief. Skip the visual specimen format and any visual comparisons.
+
+For viewed references, write `.inspiration/references.md` using the format in `references/specimen-sheet.md`. For each kept reference:
 
 - id, title, role, link `https://pano.vasa.works/item/<id>`, and the `image_url`.
 - **Seen:** 2 to 4 concrete visible facts.
@@ -111,7 +113,7 @@ Derive the direction from the specimens. Do not reach for a preset style. Write 
 8. **Motion.** Where motion helps comprehension, durations and easing, and the reduced-motion fallback. Default to little.
 9. **Signature detail.** One memorable, buildable move that comes from a specimen and is reinterpreted, not copied.
 
-Show the user the concept line, anti-goals and signature detail in a short message. Continue unless they object or asked to approve first.
+Show the user the concept line, anti-goals and signature detail in a short message. Stop here for a direction-only request or if the user asked to approve before building.
 
 ## Step 6: Build
 
@@ -125,12 +127,10 @@ Show the user the concept line, anti-goals and signature detail in a short messa
 
 Read `references/critique.md` for the rubric. Then, for up to 3 rounds:
 
-1. **Render.** Run the inspector from this skill's folder (the folder that holds this SKILL.md):
-   `node <skill-folder>/scripts/inspect.mjs <url-or-html-path> --out .inspiration-out/round-<n>`
-   It writes `page-1440.png`, `page-390.png` and `report.json` (fonts in use, text and background colors, heading sizes, measure, overflow, missing alt, low-contrast samples). If Playwright is missing it prints the one-line fix (`npx -y -p playwright-core@1.63.0 node <skill-folder>/scripts/inspect.mjs ...`). If the host has its own browser or screenshot tool, that is fine too.
-2. **Look.** Open the screenshots and read the report. Compare each section with the specimen it cites, and the whole page with the concept line and anti-goals.
-3. **Score.** Rate each rubric line 0 to 2 and list the 3 biggest problems, most visible first. Write both into `.inspiration/direction.md` under "Round <n>".
-4. **Fix** those 3, then re-render.
+1. **Render.** Use the agent's browser or the project's existing browser tools to open the local preview or HTML file. Capture full-page screenshots at 1440 and 390 px wide. When supported, save them as `page-1440.png` and `page-390.png` in `.inspiration-out/round-<n>/`.
+2. **Inspect.** View both screenshots. Compare each section with its specimen and the page with the concept line and anti-goals. Use browser tools to check rendered fonts, heading sizes, line length, colors, contrast, overflow, image loading and alt text. Record the results by width in `report.json` in the same folder. Mark anything you could not verify as unchecked.
+3. **Score.** Rate each verified rubric line 0 to 2 and list up to 3 problems, most visible first. Write both into `.inspiration/direction.md` under "Round <n>".
+4. **Fix** the highest-priority issues, then recheck both widths to verify the changes.
 
 Stop when every rubric line scores 2, after round 3, or when a round changes nothing material. If no browser can run at all, review the code against the rubric, ask the user for a screenshot if they can give one, and say plainly that no visual check was done.
 
@@ -139,8 +139,8 @@ Stop when every rubric line scores 2, after round 3, or when a round changes not
 Tell the user, briefly:
 
 - What was built and where, and the concept line.
-- The references used: id, title and link `https://pano.vasa.works/item/<id>`, each with the one thing it contributed.
-- What the last inspector round still flags, if anything.
+- Name the references used by exact id and title, with one contribution each. For viewed items include the PANO item link. If you worked from library descriptions alone, label them as such and use only links the tools returned.
+- State whether you opened the build in a browser, which widths you verified and what remains unchecked. If you only reviewed the source, say explicitly that no browser check was performed.
 - Roughly how many tool calls the run used, and any step that was skipped or degraded (server errors, the `image_url` fallback, `plan_required`).
 - Offer: "Want me to save these references to a PANO board?" Only on yes, call `save_to_board(title, ids=[...])` and share the board URL it returns.
 
@@ -164,4 +164,3 @@ When the MCP is not connected (after giving the setup step once) and the user ha
 - `references/research.md`: query recipes per page type, filter examples, call table.
 - `references/specimen-sheet.md`: exact specimen format with a worked example.
 - `references/critique.md`: rubric and the look-and-fix loop in detail.
-- `scripts/inspect.mjs`: real-browser inspector. Needs Node 22+, Playwright or playwright-core (npx downloads it on first run) and a Chrome or Chromium.

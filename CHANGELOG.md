@@ -2,6 +2,15 @@
 
 Versions follow semver. The plugin and every skill share one version: each `SKILL.md` carries it as `metadata.version`, so a skill installed on its own still says which release it came from.
 
+## 1.4.1
+
+- The Claude plugin now displays as PANO by VASA Works. Its install name remains `inspiration`. The Cursor plugin keeps the name PANO.
+- Art direction uses the agent's browser tools for desktop and mobile checks. The skills no longer bundle a script.
+- When images are unavailable, the skills distinguish PANO's written descriptions from visual observations.
+- Setup guides now use browser-based OAuth and link to installation instructions for optional tools.
+- Quoted the reference skill's description so YAML readers preserve the full text.
+- Updated the board link check to match PANO's current domain.
+
 ## 1.4.0
 
 - Added a local Cursor plugin named `pano` with art direction, brand kits and reference search. It uses the same skills and `inspiration` MCP configuration as the Claude Code plugin.
@@ -28,7 +37,7 @@ Versions follow semver. The plugin and every skill share one version: each `SKIL
 - Shared rules in one file. Quota, `capped`, error codes, degraded mode and the image fallback now live in `references/library-rules.md`, identical in every skill, instead of being repeated in each `SKILL.md`. `capped` handling, previously only in art direction, now applies to all three skills.
 - Shorter skill descriptions (about 420 characters each, down from up to 950). Trigger examples moved into a "When to use" section in each skill, which also says when not to use it.
 - Brand kit: `mode="clone"` stays the default palette mode. `perceptual` is now suggested only for dark seeds, where its lightness steps are evener; on light and mid seeds it is no evener and drifts hue.
-- Requirements are stated: `curl` and ImageMagick for the image fallback (with a `sips` or direct-webp path when ImageMagick is missing), and Node 22+, `playwright-core` (downloaded by npx on first run) and a Chrome or Chromium for the inspector.
+- Documented the image fallback and the original browser inspector's requirements, including ImageMagick, Node 22+, Playwright and Chrome or Chromium.
 - Evals rebuilt as a `claude plugin eval` suite: trigger cases, cases that must not trigger a skill, rubric-graded quality cases, a with-plugin versus without-plugin baseline, and mocked MCP responses so runs need no account.
 - Every skill now carries `metadata.version`.
 

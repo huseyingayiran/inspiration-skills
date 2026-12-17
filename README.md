@@ -10,19 +10,17 @@ Agent skills that make your coding agent design from real references instead of 
 | `inspiration-brand-kit` | A starter brand kit from a hex, a name or a few adjectives: color ramps and roles with checked contrast, a font pairing with rendered specimens, on-brand references, and tokens as CSS variables, Tailwind and JSON. |
 | `inspiration-references` | Find, show, compare and critique references for any page, section, deck or brand question, find more like one you like, and save sets to your PANO boards. |
 
-The art-direction skill ships a small real-browser inspector (`scripts/inspect.mjs`) that captures full-page screenshots at desktop and mobile widths and reports fonts actually rendered, colors, heading sizes, line length, horizontal overflow, missing alt text and low-contrast text.
-
 ## Requirements
 
 - **All skills:** an MCP-capable agent connected to the PANO MCP (the server named `inspiration`; the plugin does this for you). New accounts start with a 14-day free trial of everything in Pro, no card needed. Each skill keeps a run to about 5 to 12 tool calls.
-- **Image fallback** (only when the server cannot return images): `curl`, plus ImageMagick (`magick`, or `convert` on ImageMagick 6) to convert and crop. Without ImageMagick the skills use `sips` on macOS or open the downloaded webp directly.
-- **Inspector** (art-direction only, optional): Node 22+, `playwright-core` and a Chrome or Chromium. `npx -y -p playwright-core@1.63.0 node skills/inspiration-art-direction/scripts/inspect.mjs ./index.html` runs it without adding a dependency to your project, but npx downloads `playwright-core` into its cache on the first run. For the browser it uses `INSPECT_CHROME=/path/to/chrome`, your installed Chrome, or a Playwright Chromium; with none of those, run `npx -y playwright@1.63.0 install chromium` once. Output goes to `.inspiration-out/`, which the skills add to your `.gitignore` if the project has one. Agents with their own browser or screenshot tool can skip it.
+- **Image fallback.** If the server cannot return images, the agent can open public image links in its browser or image viewer.
+- **Visual review.** Art direction uses the agent's browser or the project's existing browser tools to check the build at 1440 and 390 px. Screenshots and review notes go under `.inspiration-out/` when available. Without a browser, the agent reviews the code and lists skipped checks. For optional browser tooling, see the [Playwright installation guide](https://playwright.dev/docs/intro).
 
 ## Install
 
 ### Claude Code (plugin, recommended)
 
-The plugin installs all three skills and registers the MCP server for you.
+PANO by VASA Works installs all three skills and registers the MCP server for you.
 
 ```
 /plugin marketplace add huseyingayiran/inspiration-skills
@@ -81,17 +79,11 @@ If you prefer individual skills, use the instructions below and connect the serv
 
 ### Codex and other agents (skills only)
 
-Install the skills:
-
-```
-npx skills add huseyingayiran/inspiration-skills
-```
-
-Then connect the MCP server for your client (below). You can also install a single skill; each one is self-contained.
+Follow the [Skills CLI installation guide](https://skills.sh/docs/cli) with `huseyingayiran/inspiration-skills` as the repository. Choose one or all three skills, then connect the MCP server for your client below.
 
 ## Connect the PANO MCP
 
-Server URL: `https://mcp.vasa.works/mcp` (streamable HTTP). Clients with OAuth sign you in through the browser. Key-based clients use the API key from your [account page](https://pano.vasa.works/account).
+Connect to `https://mcp.vasa.works/mcp` over streamable HTTP and sign in through your client's browser-based OAuth flow.
 
 **Claude Code** (only if you skipped the plugin):
 
@@ -113,17 +105,16 @@ Then `/mcp`, pick the PANO MCP (`inspiration`), and sign in.
 }
 ```
 
-Connect `inspiration` in the MCP settings and follow the browser sign-in. Keep API keys out of project files.
+Connect `inspiration` in the MCP settings and follow the browser sign-in.
 
 **Codex** (`~/.codex/config.toml`):
 
 ```toml
 [mcp_servers.inspiration]
 url = "https://mcp.vasa.works/mcp"
-bearer_token_env_var = "INSPIRATION_API_KEY"
 ```
 
-Set `INSPIRATION_API_KEY` to your key, or leave the line out and run `codex mcp login inspiration` for OAuth.
+Run `codex mcp login inspiration` and sign in through the browser.
 
 **Claude.ai and Claude Desktop:** Settings, Connectors, add a custom connector with `https://mcp.vasa.works/mcp`, approve the sign-in.
 
@@ -156,7 +147,7 @@ assets/logo.svg                   PANO icon
 .claude-plugin/plugin.json        Claude Code plugin manifest
 .claude-plugin/marketplace.json   marketplace "vasa-works" listing the plugin
 .mcp.json                         registers the inspiration MCP server
-skills/inspiration-art-direction/ SKILL.md, references/, scripts/inspect.mjs
+skills/inspiration-art-direction/ SKILL.md, references/
 skills/inspiration-brand-kit/     SKILL.md, references/
 skills/inspiration-references/    SKILL.md, references/
 evals/                            claude plugin eval suite (see evals/README.md)

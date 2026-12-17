@@ -2,7 +2,7 @@
 
 Write the sheet to `.inspiration/references.md` in the user's project. One entry per kept reference, 5 to 8 entries, in page order where possible (mood first, then hero, then sections, then type, palette and texture).
 
-Only include references you actually viewed: with `get_image`, or, if it failed, by downloading the `image_url` and opening the file with an image-capable reader (SKILL.md Step 3). A text summary from a web fetch tool does not count. "Seen" lists facts visible in that image. Titles and tool text can help you name things, but they are not evidence.
+Only include references you viewed with `get_image` or by opening the public `image_url` in a browser or image viewer (SKILL.md Step 3). A text summary from a web fetch tool does not count. "Seen" lists facts visible in that image. Titles and tool text can help you name things, but they are not evidence.
 
 ## File template
 

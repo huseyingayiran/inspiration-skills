@@ -18,7 +18,7 @@ Errors look like `{"error": "<code>", "message": "..."}`. Branch on the code:
 
 | Code | Do |
 |---|---|
-| `subscription_required`, `invalid_api_key`, `no_api_key`, `unauthorized` | Not signed in or bad key: give the sign-in step from `setup.md` |
+| `subscription_required`, `invalid_api_key`, `no_api_key`, `unauthorized` | Give the browser sign-in step from `setup.md` |
 | `not_found` | Wrong id: re-search. Never guess an id |
 | `rate_limited` | Wait, then retry once |
 | `unreachable`, `lookup_failed`, `list_failed`, `create_failed`, `add_failed` | The boards service did not answer: retry once, then tell the user the board step did not happen. Never report a save you did not get a `board_url` for |
@@ -43,12 +43,7 @@ If `list_facets` errors, keep using the filter values written in the skill and i
 
 ## Image fallback when `get_image` fails
 
-Every search row carries a public `image_url`. Viewing it needs no tool call.
-
-Requires `curl`. Converting and cropping uses ImageMagick (`magick`, or `convert` on ImageMagick 6); without it, see the last step.
-
-1. `mkdir -p .inspiration-out/refs`, and add `.inspiration-out/` to the project's `.gitignore` if it has one.
-2. Download each image: `curl -sL -o .inspiration-out/refs/<n>.webp <image_url>`.
-3. Downscale to about 1400px wide and crop very tall captures (some are 10000+ px) to the top: `magick .inspiration-out/refs/<n>.webp -resize 1400x -crop 1400x2400+0+0 +repage .inspiration-out/refs/<n>.png`. This also converts webp for viewers that cannot read it.
-4. Open the file with the host's image-capable file reader. A web fetch tool that returns a text summary does not count as viewing.
-5. Without ImageMagick: on macOS use `sips -s format png -Z 1400 <n>.webp --out <n>.png` (no crop); otherwise open the webp directly if the reader supports it. If nothing can display an image, do not describe it.
+1. Open the public `image_url` from the search result with the agent's browser or image viewer. This requires no further PANO calls.
+2. If the viewer needs a file, save the image under `.inspiration-out/refs/` and open it there. Add `.inspiration-out/` to the project's `.gitignore` if it has one.
+3. Use the viewer's zoom or crop controls for tall images. Inspect the top first, then scroll to the section you need.
+4. Describe only what you can see. If the tool returns only text or cannot display the image, mark it as unviewed.

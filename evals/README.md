@@ -12,7 +12,7 @@ Run from the plugin root. By default each case also runs without the plugin (no 
 ```
 claude plugin eval . --trust-plugin --allow-tools Write Edit --runs 3 --threshold 0.8 --max-cost-usd 30
 claude plugin eval . --trust-plugin --tag trigger --tag negative --runs 3
-claude plugin eval . --trust-plugin --allow-tools Write Edit --case 'quality/references-*'
+claude plugin eval . --trust-plugin --allow-tools Write Edit --case 'references-*'
 ```
 
 `--tag slow` marks the full art-direction build, the most expensive case. Pin `--model` and `--judge-model` when comparing runs over time. Results go to `evals/results/`, which is gitignored.

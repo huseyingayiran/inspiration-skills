@@ -4,7 +4,7 @@ PANO, by VASA Works, is a hosted MCP server (named `inspiration` in a client's c
 
 - Server key: `inspiration`
 - URL: `https://mcp.vasa.works/mcp` (streamable HTTP)
-- Auth: OAuth sign-in in the browser (discovered automatically by clients that support it), or an API key sent as `Authorization: Bearer <API key>`. Keys live at https://pano.vasa.works/account.
+- Sign in through the client's browser-based OAuth flow.
 
 ## Is it connected?
 
@@ -32,12 +32,6 @@ claude mcp add --transport http inspiration https://mcp.vasa.works/mcp
 ```
 
 Then run `/mcp`, pick `inspiration`, and sign in. Add `--scope user` to make it available in every project.
-
-**With an API key instead of OAuth:**
-
-```
-claude mcp add --transport http inspiration https://mcp.vasa.works/mcp --header "Authorization: Bearer YOUR_API_KEY"
-```
 
 ### Claude.ai and Claude Desktop
 
@@ -71,7 +65,7 @@ Use the manual `inspiration` entry below. Run `cursor-agent mcp enable inspirati
 
 With the PANO plugin enabled, connect its `inspiration` server in MCP settings, sign in through the browser and open a new chat. The plugin registers the server. Skip manual setup if it is already listed.
 
-For skills installed separately, add this entry to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project), then connect and sign in. Keep API keys out of project files.
+For skills installed separately, add this entry to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project), then connect and sign in.
 
 ```json
 {
@@ -90,14 +84,13 @@ Add to `~/.codex/config.toml`:
 ```toml
 [mcp_servers.inspiration]
 url = "https://mcp.vasa.works/mcp"
-bearer_token_env_var = "INSPIRATION_API_KEY"
 ```
 
-Then `export INSPIRATION_API_KEY=...` in the shell that launches Codex, with the key from the account page. `bearer_token_env_var` takes the variable's name, not the key itself. To use OAuth instead, leave out `bearer_token_env_var` and run `codex mcp login inspiration`. On an old Codex build without streamable HTTP support, update Codex first.
+Run `codex mcp login inspiration` and complete OAuth sign-in in the browser.
 
 ### Other MCP clients
 
-Any client that speaks streamable HTTP MCP works: point it at `https://mcp.vasa.works/mcp`. Use OAuth if the client supports it, otherwise send the header `Authorization: Bearer YOUR_API_KEY`.
+In a client that supports streamable HTTP and OAuth, connect to `https://mcp.vasa.works/mcp` and sign in through the browser.
 
 ## After giving the step
 
@@ -111,5 +104,5 @@ Do what this skill's SKILL.md says for a missing server: wait for the user to co
 
 ## Troubleshooting
 
-- `{"error": "subscription_required"}`, `"invalid_api_key"`, or `"unauthorized"`: connected but not signed in, or the key is missing or wrong. Sign in again (`/mcp` in Claude Code) or copy the key fresh from https://pano.vasa.works/account, then repeat the client step above.
+- For an authentication error, use the client's sign-in step above to reconnect through the browser (`/mcp` in Claude Code).
 - Tools still missing after setup: restart the client or open a new chat; check the server is enabled in the client's MCP or connector list.

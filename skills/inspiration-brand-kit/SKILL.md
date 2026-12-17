@@ -1,8 +1,8 @@
 ---
 name: inspiration-brand-kit
-description: Builds a starter brand kit from a hex color, brand name, adjectives or an existing site, using PANO (via its MCP server). Color ramps, semantic roles with checked WCAG contrast, a font pairing with rendered specimens, on-brand references, and design tokens (CSS, Tailwind, JSON). Use for a brand kit, palette, tokens, type system or font pairing, even if only one piece is asked for.
+description: Builds a starter brand kit from a hex color, brand name, adjectives or an existing site, using PANO (via its MCP server). Color ramps, semantic roles with checked WCAG contrast, font pairings with specimens, on-brand references, and design tokens (CSS, Tailwind, JSON). Use for a brand kit, palette, tokens, type system or font pairing, including standalone questions about which typeface to pair with an existing font for headlines or body text.
 metadata:
-  version: "1.4.0"
+  version: "1.4.1"
 ---
 
 # PANO Brand Kit
@@ -29,7 +29,8 @@ Match the output to the request. Do not inflate a small question into a full kit
 |---|---|---|
 | Full kit, tokens, style guide starter | Steps 3 to 9 | Yes |
 | Just a palette, or tokens from a color | Steps 3, 4, 6, 8 (colors only) | Yes, tokens only |
-| Just fonts, "what goes with X", type system | Step 5, short recommendation with specimen | No, unless asked |
+| Just fonts or "what goes with X" | Step 5 only. Give a single pairing in up to four lines unless asked for alternatives. | No, unless asked |
+| Type system | Step 5 plus the type scale in `references/kit-format.md` | No, unless asked |
 | "On-brand like <brand>" | Step 3 brand path, then what they asked for | Per the above |
 
 If the request is ambiguous, build the smaller thing and offer the rest in one line.
@@ -65,12 +66,13 @@ Then define semantic roles yourself: background, surface, border, text, text-mut
 2. Pair it: `suggest_pairing(id="<headline font id>", limit=6)`. Each pair has `pairing_score` and `recommended_use`. Only use a pair as body or UI text when `recommended_use` supports it (the tool says so in its `usage_note`).
 3. Check licensing and weights in one call: `get_inspiration(["<headline id>", "<body id>"], detail="full")`. The `enrichment` block has `license`, `foundry`, `weights`, `has_italic`, `is_variable`, `recommended_use`. See `references/type-and-licensing.md`.
 4. Look at both faces in one call: `get_image(["<headline id>", "<body id>"])` shows the library's own specimens.
+   - If you receive only text or a list of ids, try the image fallback in `references/library-rules.md`. When specimens remain unavailable, say in the reply that you could not view them. Base the pairing on PANO's recorded classifications, weights and recommended uses. Attribute those facts to PANO and leave visual judgments unchecked.
    - Only when the user asks to see their own words set in the font, also call `render_specimen(id, text="<their brand name or actual headline>", size=72)`. It returns a base64 PNG (`data`, `data_uri`). It often answers `specimen_unavailable` (or `render_failed`), and that call is then wasted, so never call it by default and never twice for the same font. On that error say the user's text was not rendered and rely on the specimen you already viewed.
    - Describe only what the rendered image shows (contrast, x-height, width, terminals). Never describe a typeface from its name alone.
 
 If the fonts search still errors after one retry with fewer filters, the later type steps have no id to work with: never guess a font id. Pick the pair from your own knowledge, label it "not from the library; license unverified", give the license as you understand it and tell the user to confirm it with the foundry, skip specimens, and do not describe letterforms you have not seen. Offer to re-run the type step later.
 
-For a fonts-only question, stop here: give the pair, one line on why, the specimen, and the license note.
+For a pairing question, stop here. Give the two names and roles, one sentence on why the pairing works, a license note for both and the specimens or a note that you could not view them. If relying on text, attribute the recommendation to PANO's records. Omit rankings, extra faces and setup advice unless requested. Use only titles, ids and links returned in this run.
 
 ## 6. Check contrast
 
@@ -98,7 +100,7 @@ get_image([up to 6 ids])
 
 If the search errors with `brand` set, retry once without it: put color names (not hexes, e.g. "royal blue, navy, white") and mood words into `query`, and keep `industry` as a filter.
 
-**If `get_image` fails,** view the results through the image fallback in `references/library-rules.md` (public `image_url`, no tool call needed).
+**If `get_image` fails or returns only text**, try the image fallback in `references/library-rules.md`. If images remain unavailable, say so and limit the notes to facts attributed to PANO's descriptions.
 
 `brand` can also be a website-styles slug (`brand="elevenlabs"`) when the direction is a named brand. Use `ui-product` for app work and `branding` for identity work. For each reference, write one line on what it visibly does that the kit should learn from (type scale, color proportion, density). If a result only partly fits, say which part. Never describe an image you did not fetch.
 

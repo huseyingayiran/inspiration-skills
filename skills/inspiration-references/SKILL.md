@@ -1,8 +1,8 @@
 ---
 name: inspiration-references
-description: Finds, shows, compares and critiques real design references from PANO (via its MCP server): website sections, UI screens, decks, branding, OG images, editorial, illustration, motion, fonts and palettes. Also manages the user's PANO boards and imported X bookmarks. Use when the user wants inspiration, examples of a pattern, references for a page, a moodboard, or more like a reference.
+description: "Finds, shows, compares and critiques real design references from PANO (via its MCP server): website sections, UI screens, decks, branding, OG images, editorial, illustration, motion, fonts and palettes. Also manages the user's PANO boards and imported X bookmarks. Use when the user wants inspiration, examples of a pattern, references for a page, a moodboard, or more like a reference."
 metadata:
-  version: "1.4.0"
+  version: "1.4.1"
 ---
 
 # PANO References
@@ -38,6 +38,7 @@ search_inspiration(
 - When the brief is vague or you are unsure of a value, call `list_facets(category=..., top=25)`. It is cheap and fast. If it errors, keep using the values in `references/search-recipes.md` in `filters`; drop a filter only if that search returns zero results.
 - If the user names a brand whose look they want, pass `brand="<website-styles slug>"` to re-rank toward it, or a profile dict (`palette`, `style`, `mood`, `typography`, `industry`, `tags`, `theme`).
 - Zero results return `suggestions`. Retry once with a suggestion or with one filter removed; tell the user what you relaxed.
+- If `capped` is true, stop paging even if the user requested more. Show the returned items, give the actual count and explain that there are no more pages for this search. Suggest one narrower query or filter the user could choose next. Do not promise more results or infer an upgrade will unlock additional pages.
 
 Use `limit=6` so the whole set fits one image call. `limit=1` is for "just give me one" and adds `alternates`.
 
@@ -45,7 +46,9 @@ Use `limit=6` so the whole set fits one image call. `limit=1` is for "just give 
 
 Search returns URLs and metadata, not pixels. Call `get_image` once with the list of ids (up to 6) and look at every image before writing anything about it.
 
-For each reference give:
+If you receive only text or a list of ids, try the image fallback in `references/library-rules.md`. If the images still cannot be viewed, say so. Report the exact ids and titles returned and explain possible matches using only the descriptions or filters PANO supplied. Label these as library notes, mark partial matches and skip visual judgments. Include only links returned by the tools.
+
+For each viewed reference give:
 
 - **Id and title** (the id is what boards and follow-ups use).
 - **What it actually does** that fits the brief, in one or two lines, from the image: layout, hierarchy, type treatment, color proportion, a notable detail.
@@ -104,7 +107,7 @@ Batch everything: `get_image` takes up to 6 ids, `get_inspiration` takes a list.
 
 ## Plan status and errors
 
-Read `references/library-rules.md` the first time a tool returns an error, `plan_required` or `capped`, when a result carries a `notice`, or when `get_image` fails (it has the image fallback through the public `image_url`, no tool call needed). The short version: `plan_required` means the account's free trial has ended and PANO needs Pro, so stop calling PANO tools, tell the user (nothing in their account is deleted, and the connection stays), give `upgrade_url` if the result has one, and finish with what you have. A `notice` (the trial ends soon) is passed on once. `capped` means no further pages, `not_found` means re-search (never guess an id), `subscription_required` means sign in, and the same server error on two different tools means degraded mode. Board errors are in section 6.
+Read `references/library-rules.md` the first time a tool returns an error, `plan_required` or `capped`, when a result carries a `notice`, or when `get_image` fails (it has the image fallback through the public `image_url`, no extra PANO call needed). The short version: `plan_required` means the account's free trial has ended and PANO needs Pro, so stop calling PANO tools, tell the user (nothing in their account is deleted, and the connection stays), give `upgrade_url` if the result has one, and finish with what you have. A `notice` (the trial ends soon) is passed on once. `capped` means no further pages, `not_found` means re-search (never guess an id), `subscription_required` means sign in, and the same server error on two different tools means degraded mode. Board errors are in section 6.
 
 ## Rules
 
