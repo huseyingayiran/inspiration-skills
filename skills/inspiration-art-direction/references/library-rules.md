@@ -31,10 +31,17 @@ A `get_image` reply starts with a manifest (`order`, `errors`). Ids under `error
 
 ## Server errors and degraded mode
 
-Server errors may arrive as plain tool errors with no code (for example a missing database table).
+Server errors may arrive as plain tool errors with no code.
 
-1. Retry the failed call once with lighter arguments: drop `verbose`, `brand` and extra filters.
+1. Retry the failed call once with lighter arguments: no verbose output, no brand filter, no extra filters.
 2. If it fails again, continue without that step and say so.
-3. If the same server error hits two different tools, treat the server as degraded. Skip the remaining optional database-backed calls (`get_inspiration`, `similar_items`, `list_facets`, `suggest_pairing`, `render_specimen`, searches with `brand`). Keep plain `search_inspiration` and the palette tools (`generate_palette` with find_similar set to zero, `analyze_palette`). View images through the fallback below, and say in your answer which steps were degraded.
+3. If the same server error hits two different tools, treat the server as degraded. Skip the remaining optional catalog calls: record details, similar items, facet lists, font pairings, specimens and brand searches. Keep plain reference search and the palette tools (palette generation without similar palettes, and palette analysis). View images through the fallback below, and say in your answer which steps were degraded.
 
-If `list_facets` errors, keep using the filter values written in the skill and its references; drop a filter only if a search returns zero results.
+If the facet list errors, keep using the filter values written in the skill and its references. Drop a filter only if a search returns zero results.
+
+## Image fallback when image fetching fails
+
+1. Open the public image link from the search result with the agent's browser or image viewer. This requires no further PANO calls.
+2. If the viewer needs a file, save the image in the run's output folder and open it there. Keep that folder out of version control.
+3. Use the viewer's zoom or crop controls for tall images. Inspect the top first, then scroll to the section you need.
+4. Describe only what you can see. If the tool returns only text or cannot display the image, mark it as unviewed.

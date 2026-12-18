@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.11
+
+- Server error and image fallback guidance rewritten in plain prose (Claude directory policy). 1.4.8 to 1.4.10 were scan probes.
+
 ## 1.4.7
 
 - Library rules no longer point to other files by name (Claude directory policy).
