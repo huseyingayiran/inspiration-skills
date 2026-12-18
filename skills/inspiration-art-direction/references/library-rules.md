@@ -14,7 +14,7 @@ Shared by every PANO skill. Read it when a tool returns an error, `plan_required
 
 ## Error codes
 
-Errors look like `{"error": "<code>", "message": "..."}`. Branch on the code:
+An error reply carries an `error` code and a `message`. Branch on the code:
 
 | Code | Do |
 |---|---|
@@ -26,7 +26,7 @@ Errors look like `{"error": "<code>", "message": "..."}`. Branch on the code:
 | `forbidden`, `system_board` | The board is not the user's, or is a built-in board that cannot take this change: say so and offer another board |
 | `board_limit`, `item_limit` | The account's board or item limit is reached: say so, do not retry |
 | `specimen_unavailable`, `render_failed` | `render_specimen` could not set custom text in this font: view the library's own specimen with `get_image(id)` and say the user's text was not rendered |
-| `<prose>` from a palette tool or `search_x_bookmarks` | Palette: bad hex or list, fix the input once. Bookmarks: temporarily unreachable, retry once. Then move on |
+| Plain-text error from a palette tool or `search_x_bookmarks` | Palette: bad hex or list, fix the input once. Bookmarks: temporarily unreachable, retry once. Then move on |
 | Any code on a single id | Skip that id |
 
 A `get_image` reply starts with a manifest (`order`, `errors`). Ids under `errors` returned no image: drop them and never describe an image you did not receive.
@@ -37,13 +37,13 @@ Server errors may arrive as plain tool errors with no code (for example "no such
 
 1. Retry the failed call once with lighter arguments: drop `verbose`, `brand` and extra filters.
 2. If it fails again, continue without that step and say so.
-3. If the same server error hits two different tools, treat the server as degraded. Skip the remaining optional database-backed calls (`get_inspiration`, `similar_items`, `list_facets`, `suggest_pairing`, `render_specimen`, searches with `brand`). Keep plain `search_inspiration` and the palette tools (`generate_palette` with `find_similar=0`, `analyze_palette`). View images through the fallback below, and say in your answer which steps were degraded.
+3. If the same server error hits two different tools, treat the server as degraded. Skip the remaining optional database-backed calls (`get_inspiration`, `similar_items`, `list_facets`, `suggest_pairing`, `render_specimen`, searches with `brand`). Keep plain `search_inspiration` and the palette tools (`generate_palette` with find_similar set to zero, `analyze_palette`). View images through the fallback below, and say in your answer which steps were degraded.
 
 If `list_facets` errors, keep using the filter values written in the skill and its references; drop a filter only if a search returns zero results.
 
 ## Image fallback when `get_image` fails
 
 1. Open the public `image_url` from the search result with the agent's browser or image viewer. This requires no further PANO calls.
-2. If the viewer needs a file, save the image under `.inspiration-out/refs/` and open it there. Add `.inspiration-out/` to the project's `.gitignore` if it has one.
+2. If the viewer needs a file, save the image under `.inspiration-out/refs/` and open it there. Keep that folder out of version control.
 3. Use the viewer's zoom or crop controls for tall images. Inspect the top first, then scroll to the section you need.
 4. Describe only what you can see. If the tool returns only text or cannot display the image, mark it as unviewed.

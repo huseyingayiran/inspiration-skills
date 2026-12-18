@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.4
+
+- Reworded error shapes, token names and file hints so no line reads like a shell command or variable (Claude directory policy).
+
 ## 1.4.3
 
 - Skill text no longer names image files, so the plugin icon is the only image (Claude directory policy).

@@ -32,8 +32,8 @@ Shapes observed from the live server. Field names are stable; values are example
 
 Notes:
 - `contrast` covers the brand ramp only, not neutrals or white. Run `analyze_palette` on your final semantic set.
-- `exports.*` are strings ready to paste. Primary tokens are `--color-primary-<step>`, neutrals `--color-neutral-<step>`.
-- `similar_palettes` can be empty. If the call errors with `find_similar` above 0, retry once with `find_similar=0`.
+- `exports.*` are strings ready to paste. Primary tokens are CSS custom properties named color-primary plus a step number, neutrals color-neutral plus a step number.
+- `similar_palettes` can be empty. If the call errors with `find_similar` above 0, retry once with find_similar set to zero.
 
 ## analyze_palette(hexes)
 
@@ -86,10 +86,10 @@ Standard detail returns `palette` (hex list), `style`, `mood`, `industry`, `them
 
 ## render_specimen(id, text, size=72)
 
-Success: `{"id", "text", "format": "<image format>", "mime_type": "<image mime type>", "encoding": "base64", "data": "<base64>", "data_uri": "data:<mime type>;base64,..."}`. To save it, base64-decode `data` into a file in `.inspiration/specimens/` named after the specimen.
+Success: `{"id", "text", "format": "<image format>", "mime_type": "<image mime type>", "encoding": "base64", "data": "...", "data_uri": "..."}` (`data` is base64; `data_uri` is the same image as a data URI). To save it, base64-decode `data` into a file in `.inspiration/specimens/` named after the specimen.
 
 Failure when the font's files are missing (`specimen_unavailable`) or the render itself fails (`render_failed`): `{"error": "specimen_unavailable", "message": "...", "id": "fonts/<id>", "image_url": "..."}`. Treat both the same. This is common, and the failed call is wasted. Fall back to `get_image(id)`, which shows the library's own specimen, not the user's text.
 
 ## Errors
 
-Plan status (`plan_required`), error codes, server errors and degraded mode are in `library-rules.md`. Specific to these tools: palette tools return `{"error": "<prose>"}` on a bad hex or list (fix the input once), and `render_specimen` returns `specimen_unavailable` or `render_failed` when a font cannot be rendered (fall back to `get_image(id)`, above).
+Plan status (`plan_required`), error codes, server errors and degraded mode are in `library-rules.md`. Specific to these tools: palette tools return a plain-text `error` on a bad hex or list (fix the input once), and `render_specimen` returns `specimen_unavailable` or `render_failed` when a font cannot be rendered (fall back to `get_image(id)`, above).
