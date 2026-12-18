@@ -11,3 +11,20 @@ Shared by every PANO skill. Read it when a tool returns an error, `plan_required
 - A successful result may carry a `notice`, for example that the trial ends in 2 days. Pass it on to the user once, in one line, and keep working.
 - A search result with `capped` set to true means the server clamped the results to a preview window, so there are no more pages to fetch. Do not page further; refine the query or filters instead.
 - Zero results come back with `suggestions`. Retry once with one suggestion or with one filter removed, tell the user what you relaxed, then move on.
+
+## Error codes
+
+An error reply carries an `error` code and a `message`. Branch on the code:
+
+- **`subscription_required`, `unauthorized`, or a missing or rejected key**: Give the browser sign-in step from the setup reference in this skill
+- **`not_found`**: Wrong id: re-search. Never guess an id
+- **`rate_limited`**: Wait, then retry once
+- **`unreachable`, `lookup_failed`, `list_failed`, `create_failed`, `add_failed`**: The boards service did not answer: retry once, then tell the user the board step did not happen. Never report a save you did not get a `board_url` for
+- **`invalid_title`, `invalid_board`, `invalid_item_ids`, `nothing_to_save`**: Bad input: fix it once (boards are addressed by id or slug from `list_my_boards`, items by ids returned in this run)
+- **`forbidden`, `system_board`**: The board is not the user's, or is a built-in board that cannot take this change: say so and offer another board
+- **`board_limit`, `item_limit`**: The account's board or item limit is reached: say so, do not retry
+- **`specimen_unavailable`, `render_failed`**: `render_specimen` could not set custom text in this font: view the library's own specimen with `get_image(id)` and say the user's text was not rendered
+- **Plain-text error from a palette tool or `search_x_bookmarks`**: Palette: bad hex or list, fix the input once. Bookmarks: temporarily unreachable, retry once. Then move on
+- **Any code on a single id**: Skip that id
+
+A `get_image` reply starts with a manifest (`order`, `errors`). Ids under `errors` returned no image: drop them and never describe an image you did not receive.
