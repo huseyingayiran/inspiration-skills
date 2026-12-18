@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.5
+
+- Library rules describe status values and error codes in prose instead of JSON fragments (Claude directory policy).
+
 ## 1.4.4
 
 - Reworded error shapes, token names and file hints so no line reads like a shell command or variable (Claude directory policy).
