@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.7
+
+- Library rules no longer point to other files by name (Claude directory policy).
+
 ## 1.4.6
 
 - Error code table in library rules is now a list (Claude directory policy).

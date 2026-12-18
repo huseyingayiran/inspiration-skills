@@ -9,14 +9,14 @@ Shared by every PANO skill. Read it when a tool returns an error, `plan_required
 - A result whose status is `plan_required` is not an error. It means the account's free trial has ended (reason `trial_ended`, with the date in `trial_ended_at` when known) and the account is not on Pro. Every tool answers this way until the account has Pro, so stop calling PANO tools at once and do not retry. Tell the user in plain words what the `message` says: the trial ended (give the date if there is one), PANO needs Pro to keep working, and nothing in their account is deleted. The connection stays as it is; they do not need to reconnect. If the result carries `upgrade_url`, give that link. Without one (some clients get none), say the account needs Pro and add no link of your own. Finish with what you already have and mark any step you could not run as skipped or unchecked.
 - An older server version may answer with status `quota_exhausted` instead. Stop calling PANO tools, relay that result's `message` as written, and finish with what you already have. Do not describe it as a trial ending.
 - A successful result may carry a `notice`, for example that the trial ends in 2 days. Pass it on to the user once, in one line, and keep working.
-- A search result with `capped` set to true means the server clamped the results to a preview window, so `has_more` is false. Do not page further with `offset`; refine the query or filters instead.
+- A search result with `capped` set to true means the server clamped the results to a preview window, so there are no more pages to fetch. Do not page further; refine the query or filters instead.
 - Zero results come back with `suggestions`. Retry once with one suggestion or with one filter removed, tell the user what you relaxed, then move on.
 
 ## Error codes
 
 An error reply carries an `error` code and a `message`. Branch on the code:
 
-- **`subscription_required`, `unauthorized`, or a missing or rejected key**: Give the browser sign-in step from `setup.md`
+- **`subscription_required`, `unauthorized`, or a missing or rejected key**: Give the browser sign-in step from the setup reference in this skill
 - **`not_found`**: Wrong id: re-search. Never guess an id
 - **`rate_limited`**: Wait, then retry once
 - **`unreachable`, `lookup_failed`, `list_failed`, `create_failed`, `add_failed`**: The boards service did not answer: retry once, then tell the user the board step did not happen. Never report a save you did not get a `board_url` for
