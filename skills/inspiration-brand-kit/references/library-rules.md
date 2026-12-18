@@ -28,3 +28,13 @@ An error reply carries an `error` code and a `message`. Branch on the code:
 - **Any code on a single id**: Skip that id
 
 A `get_image` reply starts with a manifest (`order`, `errors`). Ids under `errors` returned no image: drop them and never describe an image you did not receive.
+
+## Server errors and degraded mode
+
+Server errors may arrive as plain tool errors with no code (for example a missing database table).
+
+1. Retry the failed call once with lighter arguments: drop `verbose`, `brand` and extra filters.
+2. If it fails again, continue without that step and say so.
+3. If the same server error hits two different tools, treat the server as degraded. Skip the remaining optional database-backed calls (`get_inspiration`, `similar_items`, `list_facets`, `suggest_pairing`, `render_specimen`, searches with `brand`). Keep plain `search_inspiration` and the palette tools (`generate_palette` with find_similar set to zero, `analyze_palette`). View images through the fallback below, and say in your answer which steps were degraded.
+
+If `list_facets` errors, keep using the filter values written in the skill and its references; drop a filter only if a search returns zero results.
