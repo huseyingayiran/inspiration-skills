@@ -111,7 +111,7 @@ Write into `.inspiration/` at the project root (create it; other PANO skills rea
 - `.inspiration/brand-kit.md`: the human guide.
 - `.inspiration/tokens.css`: CSS custom properties, ramp plus semantic aliases.
 - Optional, when the project uses them: Tailwind theme (`@theme` block for v4, `theme.extend` for v3) and `.inspiration/tokens.json` (design tokens format).
-- Optional: decode specimen PNGs to `.inspiration/specimens/<name>.png` and link them from the kit.
+- Optional: decode specimen images into `.inspiration/specimens/` (one file per specimen, named after it) and link them from the kit.
 
 Templates, naming, and the type scale are in `references/kit-format.md`. Follow them so every kit has the same structure.
 

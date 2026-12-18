@@ -85,7 +85,7 @@ Ramps: primary and neutral, 7 steps each (see tokens.css).
 | Body | | | | |
 
 Scale: <ratio> from <base>px. Headline tracking, line heights, max line length.
-Specimens: specimens/<file>.png (rendered with the brand's real copy).
+Specimens: image files in specimens/ (rendered with the brand's real copy).
 
 ## References
 | Id | What it shows that this kit borrows |

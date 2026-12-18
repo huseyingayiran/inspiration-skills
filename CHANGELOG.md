@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.3
+
+- Skill text no longer names image files, so the plugin icon is the only image (Claude directory policy).
+
 ## 1.4.2
 
 The `claude-directory` branch now packages the three PANO skills for Claude. The [connection guide](https://pano.vasa.works/mcp) covers setup and sign-in. The bundled `inspiration` MCP connection is unchanged.

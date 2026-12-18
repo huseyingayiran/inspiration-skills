@@ -127,7 +127,7 @@ Show the user the concept line, anti-goals and signature detail in a short messa
 
 Read `references/critique.md` for the rubric. Then, for up to 3 rounds:
 
-1. **Render.** Use the agent's browser or the project's existing browser tools to open the local preview or HTML file. Capture full-page screenshots at 1440 and 390 px wide. When supported, save them as `page-1440.png` and `page-390.png` in `.inspiration-out/round-<n>/`.
+1. **Render.** Use the agent's browser or the project's existing browser tools to open the local preview or HTML file. Capture full-page screenshots at 1440 and 390 px wide. When supported, save them in `.inspiration-out/round-<n>/`, one per width, named after the width (1440 and 390).
 2. **Inspect.** View both screenshots. Compare each section with its specimen and the page with the concept line and anti-goals. Use browser tools to check rendered fonts, heading sizes, line length, colors, contrast, overflow, image loading and alt text. Record the results by width in `report.json` in the same folder. Mark anything you could not verify as unchecked.
 3. **Score.** Rate each verified rubric line 0 to 2 and list up to 3 problems, most visible first. Write both into `.inspiration/direction.md` under "Round <n>".
 4. **Fix** the highest-priority issues, then recheck both widths to verify the changes.

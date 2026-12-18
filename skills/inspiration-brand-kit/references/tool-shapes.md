@@ -86,7 +86,7 @@ Standard detail returns `palette` (hex list), `style`, `mood`, `industry`, `them
 
 ## render_specimen(id, text, size=72)
 
-Success: `{"id", "text", "format": "png", "mime_type": "image/png", "encoding": "base64", "data": "<base64>", "data_uri": "data:image/png;base64,..."}`. To save it, base64-decode `data` into `.inspiration/specimens/<name>.png`.
+Success: `{"id", "text", "format": "<image format>", "mime_type": "<image mime type>", "encoding": "base64", "data": "<base64>", "data_uri": "data:<mime type>;base64,..."}`. To save it, base64-decode `data` into a file in `.inspiration/specimens/` named after the specimen.
 
 Failure when the font's files are missing (`specimen_unavailable`) or the render itself fails (`render_failed`): `{"error": "specimen_unavailable", "message": "...", "id": "fonts/<id>", "image_url": "..."}`. Treat both the same. This is common, and the failed call is wasted. Fall back to `get_image(id)`, which shows the library's own specimen, not the user's text.
 
