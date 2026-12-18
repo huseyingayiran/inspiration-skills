@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.13
+
+- Full library rules restored with server-error wording the directory scan accepts. 1.4.12 was a scan probe.
+
 ## 1.4.11
 
 - Server error and image fallback guidance rewritten in plain prose (Claude directory policy). 1.4.8 to 1.4.10 were scan probes.
